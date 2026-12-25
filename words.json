@@ -1,0 +1,2882 @@
+[
+  {
+    "id": "p1_001",
+    "text": "چتر",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_002",
+    "text": "سشوار",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_003",
+    "text": "دستبند",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_004",
+    "text": "عینک آفتابی",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_005",
+    "text": "جاروبرقی",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_006",
+    "text": "ریش‌تراش",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_007",
+    "text": "ساعت مچی",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_008",
+    "text": "کلید",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_009",
+    "text": "سلفی",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_010",
+    "text": "آسانسور",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_011",
+    "text": "قیچی",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_012",
+    "text": "چمدان",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_013",
+    "text": "اتو",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_014",
+    "text": "شمع",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_015",
+    "text": "هدفون",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_016",
+    "text": "مسواک",
+    "category": "عمومی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_017",
+    "text": "پاوربانک",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_018",
+    "text": "قفل رمزی",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_019",
+    "text": "ساعت شنی",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_020",
+    "text": "قلک",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_021",
+    "text": "چسب زخم",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_022",
+    "text": "برف‌پاک‌کن",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_023",
+    "text": "ترازو",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_024",
+    "text": "سنجاق قفلی",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_025",
+    "text": "دزدگیر ماشین",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_026",
+    "text": "ماشین حساب",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_027",
+    "text": "فندک",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_028",
+    "text": "گوی برفی",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_029",
+    "text": "کارت عابربانک",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_030",
+    "text": "پرده کرکره",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_031",
+    "text": "چراغ راهنمایی",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_032",
+    "text": "صندلی ماساژور",
+    "category": "عمومی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_033",
+    "text": "تعارف",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_034",
+    "text": "نوستالژی",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_035",
+    "text": "چشم‌هم‌چشمی",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_036",
+    "text": "دژاوو",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_037",
+    "text": "سوءتفاهم",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_038",
+    "text": "رودربایستی",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_039",
+    "text": "کلیشه",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_040",
+    "text": "کنایه",
+    "category": "عمومی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_041",
+    "text": "تایتانیک",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_042",
+    "text": "مرد عنکبوتی",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_043",
+    "text": "هری پاتر",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_044",
+    "text": "مارمولک",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_045",
+    "text": "کلاه قرمزی",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_046",
+    "text": "بتمن",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_047",
+    "text": "جوکر",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_048",
+    "text": "شرک",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_049",
+    "text": "چارلی چاپلین",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_050",
+    "text": "اخراجی‌ها",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_051",
+    "text": "شیرشاه",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_052",
+    "text": "پایتخت",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_053",
+    "text": "فرش قرمز",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_054",
+    "text": "جایزه اسکار",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_055",
+    "text": "باب اسفنجی",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_056",
+    "text": "دزدان دریایی کارائیب",
+    "category": "فیلم و سینما",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_057",
+    "text": "فروشنده",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_058",
+    "text": "سنتوری",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_059",
+    "text": "درباره الی",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_060",
+    "text": "مهمان مامان",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_061",
+    "text": "قیصر",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_062",
+    "text": "پدرخوانده",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_063",
+    "text": "ماتریکس",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_064",
+    "text": "ارباب حلقه‌ها",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_065",
+    "text": "بازی تاج‌وتخت",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_066",
+    "text": "بریکینگ بد",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_067",
+    "text": "پشت صحنه",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_068",
+    "text": "تیتراژ پایانی",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_069",
+    "text": "پرده سبز",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_070",
+    "text": "سینمای صامت",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_071",
+    "text": "زیرنویس",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_072",
+    "text": "دوبله",
+    "category": "فیلم و سینما",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_073",
+    "text": "فلش‌بک",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_074",
+    "text": "اسپویل",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_075",
+    "text": "کمدی سیاه",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_076",
+    "text": "پایان باز",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_077",
+    "text": "سانسور",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_078",
+    "text": "مستند",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_079",
+    "text": "تراژدی",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_080",
+    "text": "تدوین",
+    "category": "فیلم و سینما",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_081",
+    "text": "پیتزا",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_082",
+    "text": "بستنی قیفی",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_083",
+    "text": "هندوانه",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_084",
+    "text": "اسپاگتی",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_085",
+    "text": "کباب کوبیده",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_086",
+    "text": "پف‌فیل",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_087",
+    "text": "موز",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_088",
+    "text": "چای نبات",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_089",
+    "text": "ساندویچ",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_090",
+    "text": "بلال",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_091",
+    "text": "تخمه آفتابگردان",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_092",
+    "text": "آدامس",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_093",
+    "text": "پشمک",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_094",
+    "text": "آبنبات چوبی",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_095",
+    "text": "قهوه ترک",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_096",
+    "text": "چیپس",
+    "category": "خوراکی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_097",
+    "text": "قرمه‌سبزی",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_098",
+    "text": "فلافل",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_099",
+    "text": "آش رشته",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_100",
+    "text": "کله‌پاچه",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_101",
+    "text": "زرشک‌پلو",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_102",
+    "text": "باقالی",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_103",
+    "text": "لازانیا",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_104",
+    "text": "سوشی",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_105",
+    "text": "ته‌دیگ",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_106",
+    "text": "لواشک",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_107",
+    "text": "فالوده شیرازی",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_108",
+    "text": "دوغ گازدار",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_109",
+    "text": "نان سنگک",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_110",
+    "text": "کشک بادمجان",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_111",
+    "text": "شله‌زرد",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_112",
+    "text": "فسنجان",
+    "category": "خوراکی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_113",
+    "text": "زعفران",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_114",
+    "text": "گلاب",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_115",
+    "text": "سماق",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_116",
+    "text": "دارچین",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_117",
+    "text": "رب انار",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_118",
+    "text": "وانیل",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_119",
+    "text": "خاویار",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_120",
+    "text": "آبغوره",
+    "category": "خوراکی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_121",
+    "text": "فوتبال",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_122",
+    "text": "شنا",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_123",
+    "text": "بوکس",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_124",
+    "text": "بسکتبال",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_125",
+    "text": "والیبال",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_126",
+    "text": "وزنه‌برداری",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_127",
+    "text": "دوچرخه‌سواری",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_128",
+    "text": "تنیس",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_129",
+    "text": "کشتی",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_130",
+    "text": "تیراندازی",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_131",
+    "text": "اسکی",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_132",
+    "text": "بولینگ",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_133",
+    "text": "گلف",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_134",
+    "text": "پینگ‌پنگ",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_135",
+    "text": "طناب‌زنی",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_136",
+    "text": "شمشیربازی",
+    "category": "ورزش",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_137",
+    "text": "پنالتی",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_138",
+    "text": "کارت قرمز",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_139",
+    "text": "کرنر",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_140",
+    "text": "وقت اضافه",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_141",
+    "text": "دروازه‌بان",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_142",
+    "text": "هت‌تریک",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_143",
+    "text": "گل به خودی",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_144",
+    "text": "صخره‌نوردی",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_145",
+    "text": "پرش با نیزه",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_146",
+    "text": "واترپلو",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_147",
+    "text": "شطرنج",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_148",
+    "text": "ماراتن",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_149",
+    "text": "فوتبال دستی",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_150",
+    "text": "دو امدادی",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_151",
+    "text": "تایم‌اوت",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_152",
+    "text": "اسکیت‌برد",
+    "category": "ورزش",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_153",
+    "text": "آفساید",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_154",
+    "text": "دوپینگ",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_155",
+    "text": "تبانی",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_156",
+    "text": "بازی جوانمردانه",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_157",
+    "text": "نقل‌وانتقالات",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_158",
+    "text": "دربی",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_159",
+    "text": "سهمیه المپیک",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_160",
+    "text": "امتیاز منفی",
+    "category": "ورزش",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_161",
+    "text": "دندانپزشک",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_162",
+    "text": "آرایشگر",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_163",
+    "text": "آتش‌نشان",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_164",
+    "text": "خلبان",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_165",
+    "text": "آشپز",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_166",
+    "text": "نقاش",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_167",
+    "text": "خیاط",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_168",
+    "text": "عکاس",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_169",
+    "text": "بیمارستان",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_170",
+    "text": "فرودگاه",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_171",
+    "text": "نانوایی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_172",
+    "text": "پارک آبی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_173",
+    "text": "کتابخانه",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_174",
+    "text": "استادیوم",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_175",
+    "text": "پمپ بنزین",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_176",
+    "text": "شهربازی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_177",
+    "text": "مکانیک",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_178",
+    "text": "غواص",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_179",
+    "text": "باریستا",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_180",
+    "text": "مهماندار هواپیما",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_181",
+    "text": "باستان‌شناس",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_182",
+    "text": "راهنمای تور",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_183",
+    "text": "شعبده‌باز",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_184",
+    "text": "داروساز",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_185",
+    "text": "کارواش",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_186",
+    "text": "خشکشویی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_187",
+    "text": "طلافروشی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_188",
+    "text": "گمرک",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_189",
+    "text": "عتیقه‌فروشی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_190",
+    "text": "موزه",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_191",
+    "text": "اتاق فرار",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_192",
+    "text": "گلخانه",
+    "category": "اماکن و مشاغل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_193",
+    "text": "سفارتخانه",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_194",
+    "text": "محضر",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_195",
+    "text": "تالار بورس",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_196",
+    "text": "شورای شهر",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_197",
+    "text": "تحلیلگر مالی",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_198",
+    "text": "روان‌کاو",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_199",
+    "text": "حسابرس",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_200",
+    "text": "دلال",
+    "category": "اماکن و مشاغل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_201",
+    "text": "میکروسکوپ",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_202",
+    "text": "تلسکوپ",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_203",
+    "text": "آهنربا",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_204",
+    "text": "رعدوبرق",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_205",
+    "text": "آتشفشان",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_206",
+    "text": "زلزله",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_207",
+    "text": "دماسنج",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_208",
+    "text": "ذره‌بین",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_209",
+    "text": "ربات",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_210",
+    "text": "موشک فضایی",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_211",
+    "text": "خورشیدگرفتگی",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_212",
+    "text": "قلب",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_213",
+    "text": "اسکلت",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_214",
+    "text": "دایناسور",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_215",
+    "text": "رنگین‌کمان",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_216",
+    "text": "قطب‌نما",
+    "category": "علمی",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p1_217",
+    "text": "جاذبه زمین",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_218",
+    "text": "ماهواره",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_219",
+    "text": "پنل خورشیدی",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_220",
+    "text": "هوش مصنوعی",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_221",
+    "text": "ویروس",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_222",
+    "text": "واکسن",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_223",
+    "text": "اکسیژن",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_224",
+    "text": "فسیل",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_225",
+    "text": "شهاب‌سنگ",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_226",
+    "text": "کهکشان راه شیری",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_227",
+    "text": "چرخه آب",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_228",
+    "text": "اثر انگشت",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_229",
+    "text": "بیهوشی",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_230",
+    "text": "فشار خون",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_231",
+    "text": "باران اسیدی",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_232",
+    "text": "الکتریسیته ساکن",
+    "category": "علمی",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p1_233",
+    "text": "سیاه‌چاله",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_234",
+    "text": "نظریه نسبیت",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_235",
+    "text": "جهش ژنتیکی",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_236",
+    "text": "الگوریتم",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_237",
+    "text": "فتوسنتز",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_238",
+    "text": "انفجار بزرگ",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_239",
+    "text": "پادتن",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p1_240",
+    "text": "کوانتوم",
+    "category": "علمی",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_001",
+    "text": "چارلی چاپلین",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_002",
+    "text": "مایکل جکسون",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_003",
+    "text": "بروس لی",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_004",
+    "text": "آلبرت اینشتین",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_005",
+    "text": "کریستیانو رونالدو",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_006",
+    "text": "لیونل مسی",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_007",
+    "text": "عادل فردوسی‌پور",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_008",
+    "text": "مهران مدیری",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_009",
+    "text": "مستر بین",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_010",
+    "text": "علی دایی",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_011",
+    "text": "شادمهر عقیلی",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_012",
+    "text": "مایک تایسون",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_013",
+    "text": "غلامرضا تختی",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_014",
+    "text": "ناپلئون بناپارت",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_015",
+    "text": "آرنولد شوارتزنگر",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_016",
+    "text": "بتهوون",
+    "category": "مشاهیر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_017",
+    "text": "محمدرضا شجریان",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_018",
+    "text": "اصغر فرهادی",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_019",
+    "text": "استیو جابز",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_020",
+    "text": "ایلان ماسک",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_021",
+    "text": "اسحاق نیوتن",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_022",
+    "text": "ونسان ون‌گوگ",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_023",
+    "text": "جکی چان",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_024",
+    "text": "بهروز وثوقی",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_025",
+    "text": "ابن‌سینا",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_026",
+    "text": "فردوسی",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_027",
+    "text": "لئوناردو داوینچی",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_028",
+    "text": "نیکولا تسلا",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_029",
+    "text": "گوگوش",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_030",
+    "text": "رامبد جوان",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_031",
+    "text": "مریم میرزاخانی",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_032",
+    "text": "جانی دپ",
+    "category": "مشاهیر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_033",
+    "text": "سعدی",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_034",
+    "text": "فریدریش نیچه",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_035",
+    "text": "فروغ فرخزاد",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_036",
+    "text": "آلن تورینگ",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_037",
+    "text": "سقراط",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_038",
+    "text": "صادق هدایت",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_039",
+    "text": "امیرکبیر",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_040",
+    "text": "کریستوفر نولان",
+    "category": "مشاهیر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_041",
+    "text": "یک تیر و دو نشان",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_042",
+    "text": "آب در هاون کوبیدن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_043",
+    "text": "مو را از ماست کشیدن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_044",
+    "text": "پایت را اندازه گلیمت دراز کن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_045",
+    "text": "با یک دست دو هندوانه برداشتن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_046",
+    "text": "از چاله به چاه افتادن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_047",
+    "text": "شتر دیدی ندیدی",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_048",
+    "text": "دست بالای دست بسیار است",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_049",
+    "text": "گرگ در لباس میش",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_050",
+    "text": "با پنبه سر بریدن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_051",
+    "text": "تیشه به ریشه خود زدن",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_052",
+    "text": "سنگ مفت گنجشک مفت",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_053",
+    "text": "گربه دستش به گوشت نمی‌رسد",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_054",
+    "text": "مار گزیده از ریسمان می‌ترسد",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_055",
+    "text": "دیوار موش دارد موش گوش دارد",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_056",
+    "text": "آب از سرش گذشته",
+    "category": "ضرب‌المثل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_057",
+    "text": "دیگ به دیگ می‌گوید رویت سیاه",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_058",
+    "text": "کاسه داغ‌تر از آش",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_059",
+    "text": "جوجه را آخر پاییز می‌شمارند",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_060",
+    "text": "از هول حلیم توی دیگ افتادن",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_061",
+    "text": "دندان اسب پیشکشی را نمی‌شمارند",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_062",
+    "text": "مرغ همسایه غاز است",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_063",
+    "text": "بادآورده را باد می‌برد",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_064",
+    "text": "فیلش یاد هندوستان کرد",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_065",
+    "text": "هر گردی گردو نیست",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_066",
+    "text": "شتر در خواب بیند پنبه‌دانه",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_067",
+    "text": "پیاز داغش را زیاد کردن",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_068",
+    "text": "نوشدارو پس از مرگ سهراب",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_069",
+    "text": "آواز دهل از دور خوش است",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_070",
+    "text": "با حلوا حلوا دهن شیرین نمی‌شود",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_071",
+    "text": "بار کج به منزل نمی‌رسد",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_072",
+    "text": "هر که بامش بیش برفش بیشتر",
+    "category": "ضرب‌المثل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_073",
+    "text": "از ماست که بر ماست",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_074",
+    "text": "تا نباشد چیزکی مردم نگویند چیزها",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_075",
+    "text": "حرف حق تلخ است",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_076",
+    "text": "قدر زر زرگر شناسد",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_077",
+    "text": "شریک دزد و رفیق قافله",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_078",
+    "text": "سالی که نکوست از بهارش پیداست",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_079",
+    "text": "یک بام و دو هوا",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_080",
+    "text": "صلاح مملکت خویش خسروان دانند",
+    "category": "ضرب‌المثل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_081",
+    "text": "میمون",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_082",
+    "text": "کانگورو",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_083",
+    "text": "فیل",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_084",
+    "text": "پنگوئن",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_085",
+    "text": "زرافه",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_086",
+    "text": "مار کبری",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_087",
+    "text": "قورباغه",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_088",
+    "text": "خرچنگ",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_089",
+    "text": "خفاش",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_090",
+    "text": "آتشفشان",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_091",
+    "text": "زلزله",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_092",
+    "text": "آبشار",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_093",
+    "text": "طاووس",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_094",
+    "text": "دارکوب",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_095",
+    "text": "عقاب",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_096",
+    "text": "شترمرغ",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_097",
+    "text": "آفتاب‌پرست",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_098",
+    "text": "هشت‌پا",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_099",
+    "text": "جوجه‌تیغی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_100",
+    "text": "فلامینگو",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_101",
+    "text": "اسب دریایی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_102",
+    "text": "گردباد",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_103",
+    "text": "رنگین‌کمان",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_104",
+    "text": "خورشیدگرفتگی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_105",
+    "text": "باتلاق",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_106",
+    "text": "رعدوبرق",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_107",
+    "text": "کاکتوس",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_108",
+    "text": "عروس دریایی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_109",
+    "text": "سنجاب",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_110",
+    "text": "سونامی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_111",
+    "text": "کرم ابریشم",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_112",
+    "text": "کوه یخ",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_113",
+    "text": "شفق قطبی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_114",
+    "text": "جزرومد",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_115",
+    "text": "فتوسنتز",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_116",
+    "text": "اکوسیستم",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_117",
+    "text": "ریزگرد",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_118",
+    "text": "فسیل",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_119",
+    "text": "خشکسالی",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_120",
+    "text": "انقراض",
+    "category": "حیوانات و طبیعت",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_121",
+    "text": "چتر",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_122",
+    "text": "مسواک",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_123",
+    "text": "جاروبرقی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_124",
+    "text": "قیچی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_125",
+    "text": "عینک آفتابی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_126",
+    "text": "سشوار",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_127",
+    "text": "اتو",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_128",
+    "text": "چکش",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_129",
+    "text": "هندزفری",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_130",
+    "text": "دوربین عکاسی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_131",
+    "text": "ساعت مچی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_132",
+    "text": "کوله‌پشتی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_133",
+    "text": "فندک",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_134",
+    "text": "نردبان",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_135",
+    "text": "چرخ خیاطی",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_136",
+    "text": "ترازو",
+    "category": "اشیا و وسایل",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_137",
+    "text": "پاوربانک",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_138",
+    "text": "زودپز",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_139",
+    "text": "سماور",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_140",
+    "text": "منگنه",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_141",
+    "text": "دربازکن",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_142",
+    "text": "ناخن‌گیر",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_143",
+    "text": "قطب‌نما",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_144",
+    "text": "میکروسکوپ",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_145",
+    "text": "تلسکوپ",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_146",
+    "text": "تله‌موش",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_147",
+    "text": "چرتکه",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_148",
+    "text": "قفل رمزدار",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_149",
+    "text": "دستگاه کارت‌خوان",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_150",
+    "text": "فشارسنج",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_151",
+    "text": "ساعت شنی",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_152",
+    "text": "کپسول آتش‌نشانی",
+    "category": "اشیا و وسایل",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_153",
+    "text": "سیم‌کارت",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_154",
+    "text": "مودم",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_155",
+    "text": "فلش مموری",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_156",
+    "text": "ردیاب",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_157",
+    "text": "فیوز برق",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_158",
+    "text": "شناسنامه",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_159",
+    "text": "ریزتراشه",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_160",
+    "text": "دستگاه دروغ‌سنج",
+    "category": "اشیا و وسایل",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_161",
+    "text": "گیتار",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_162",
+    "text": "پیانو",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_163",
+    "text": "ویولن",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_164",
+    "text": "تنبک",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_165",
+    "text": "سنتور",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_166",
+    "text": "دف",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_167",
+    "text": "نقاشی",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_168",
+    "text": "مجسمه‌سازی",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_169",
+    "text": "رقص باله",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_170",
+    "text": "رهبر ارکستر",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_171",
+    "text": "خواننده رپ",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_172",
+    "text": "کاریکاتور",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_173",
+    "text": "عکاسی",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_174",
+    "text": "تئاتر",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_175",
+    "text": "خوشنویسی",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_176",
+    "text": "سازدهنی",
+    "category": "موسیقی و هنر",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_177",
+    "text": "کمانچه",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_178",
+    "text": "چنگ",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_179",
+    "text": "آکاردئون",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_180",
+    "text": "ساکسیفون",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_181",
+    "text": "دی‌جی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_182",
+    "text": "اپرا",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_183",
+    "text": "استندآپ کمدی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_184",
+    "text": "پانتومیم",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_185",
+    "text": "سفالگری",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_186",
+    "text": "فرش‌بافی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_187",
+    "text": "سیاه‌قلم",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_188",
+    "text": "گرافیتی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_189",
+    "text": "بیت‌باکس",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_190",
+    "text": "تک‌نوازی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_191",
+    "text": "همخوانی",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_192",
+    "text": "انیمیشن",
+    "category": "موسیقی و هنر",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_193",
+    "text": "بداهه‌نوازی",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_194",
+    "text": "ریتم",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_195",
+    "text": "پرسپکتیو",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_196",
+    "text": "سورئالیسم",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_197",
+    "text": "کپی‌رایت",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_198",
+    "text": "پلی‌بک",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_199",
+    "text": "شاهکار",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_200",
+    "text": "سانسور",
+    "category": "موسیقی و هنر",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_201",
+    "text": "عطسه ناگهانی",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_202",
+    "text": "سکسکه ممتد",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_203",
+    "text": "غذای تند",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_204",
+    "text": "کفش تنگ",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_205",
+    "text": "نیش پشه",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_206",
+    "text": "خارش کمر",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_207",
+    "text": "خواب رفتن پا",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_208",
+    "text": "خوردن لیموترش",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_209",
+    "text": "افتادن عینک",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_210",
+    "text": "باز نشدن در",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_211",
+    "text": "گیر کردن زیپ",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_212",
+    "text": "سوختن زبان",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_213",
+    "text": "خروپف بلند",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_214",
+    "text": "ریختن چای",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_215",
+    "text": "دویدن دنبال اتوبوس",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_216",
+    "text": "بوی جوراب",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "easy"
+  },
+  {
+    "id": "p2_217",
+    "text": "سلام اشتباهی",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_218",
+    "text": "فراموش کردن اسم",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_219",
+    "text": "پاره شدن شلوار",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_220",
+    "text": "تمام شدن شارژ",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_221",
+    "text": "جا ماندن کلید",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_222",
+    "text": "تعارف الکی",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_223",
+    "text": "کارت کشیدن ناموفق",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_224",
+    "text": "تقلب در امتحان",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_225",
+    "text": "خواندن زیر دوش",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_226",
+    "text": "لو رفتن دروغ",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_227",
+    "text": "رقص در ترافیک",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_228",
+    "text": "قطع شدن برق",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_229",
+    "text": "اشتباه گرفتن کفش",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_230",
+    "text": "خنده در عزا",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_231",
+    "text": "چرت در کلاس",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_232",
+    "text": "گم کردن ماشین",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "medium"
+  },
+  {
+    "id": "p2_233",
+    "text": "سکوت سنگین",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_234",
+    "text": "قهر الکی",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_235",
+    "text": "جوک بی‌مزه",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_236",
+    "text": "لبخند اجباری",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_237",
+    "text": "سوتی بدموقع",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_238",
+    "text": "حسادت پنهان",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_239",
+    "text": "اعتمادبه‌نفس کاذب",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  },
+  {
+    "id": "p2_240",
+    "text": "رودربایستی شدید",
+    "category": "موقعیت‌های طنز",
+    "difficulty": "hard"
+  }
+]

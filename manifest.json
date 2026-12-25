@@ -1,0 +1,11 @@
+{
+  "name": "ادابازی",
+  "short_name": "ادابازی",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14"
+}

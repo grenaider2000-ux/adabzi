@@ -1,0 +1,3753 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- قفل ویوپورت و پشتیبانی از ناچ آیفون (Safe Area) برای جلوگیری از زوم ناخواسته در سافاری -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- متاتگ‌های iOS Web App برای اجرا به شکل اپلیکیشن تمام‌صفحه روی آیفون -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ادابازی" />
+  <meta name="theme-color" content="#0B0E14" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>ادابازی | پانتومیم آفلاین</title>
+
+  <style>
+    /* ==========================================================================
+       ۱. متغیرهای طراحی (Design Tokens) - تم تیره مینیمال با کنتراست بالا
+       ========================================================================== */
+    :root {
+      --bg: #0B0E14;
+      --bg-elevated: #121722;
+      --surface: #171D2B;
+      --surface-hover: #1F2738;
+      --surface-active: #263045;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8B9BB4;
+
+      --primary: #6366F1;
+      --primary-light: #818CF8;
+      --primary-dark: #4F46E5;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+
+      --success: #10B981;
+      --success-dark: #059669;
+      --success-soft: rgba(16, 185, 129, 0.16);
+
+      --warning: #F59E0B;
+      --warning-dark: #D97706;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+
+      --danger: #EF4444;
+      --danger-dark: #DC2626;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+
+      --easy: #22C55E;
+      --medium: #F59E0B;
+      --hard: #F43F5E;
+
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow-glow: 0 0 28px rgba(99, 102, 241, 0.28);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ==========================================================================
+       ۲. تنظیمات پایه و بهینه‌سازی لمس در Safari آیفون
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* جلوگیری از زوم خودکار سافاری هنگام فوکوس روی فیلدها (حداقل فونت ۱۶ پیکسل) */
+    input[type="text"],
+    textarea {
+      font-size: 16px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 13px 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       ۳. ساختار اصلی صفحه (Mobile-First Shell)
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 18px);
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #8B5CF6);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-active);
+    }
+
+    .icon-btn.accent {
+      color: var(--primary-light);
+      border-color: rgba(99, 102, 241, 0.35);
+      background: var(--primary-soft);
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 6px;
+    }
+
+    /* ==========================================================================
+       ۴. کارت‌ها و دکمه‌های استاندارد لمسی
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), var(--success-dark));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: #FBBF24;
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger-solid {
+      background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       ۵. صفحه راه‌اندازی (Setup)
+       ========================================================================== */
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-index {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .remove-team-btn {
+      width: 44px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .remove-team-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 6px;
+    }
+
+    .stepper-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .stepper-btn:active:not(:disabled) {
+      transform: scale(0.93);
+      background: var(--primary);
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.3;
+    }
+
+    .stepper-val {
+      text-align: center;
+    }
+
+    .stepper-num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .stepper-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       ۶. بنر تیم فعال و انتخاب دسته/سختی (Pick)
+       ========================================================================== */
+    .turn-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.08));
+      border: 1.5px solid rgba(99, 102, 241, 0.38);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .turn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+    }
+
+    .turn-team-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .turn-score-pill {
+      background: rgba(11, 14, 20, 0.6);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .turn-score-pill .val {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .turn-score-pill .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      min-height: 62px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cat-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary-light);
+    }
+
+    .cat-btn.exhausted {
+      opacity: 0.55;
+    }
+
+    .cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cat-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cat-btn.selected .cat-count {
+      color: var(--primary-light);
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .diff-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .diff-btn:active {
+      transform: scale(0.97);
+    }
+
+    .diff-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-bottom: 2px;
+    }
+
+    .diff-btn[data-diff="easy"] .diff-dot { background: var(--easy); }
+    .diff-btn[data-diff="medium"] .diff-dot { background: var(--medium); }
+    .diff-btn[data-diff="hard"] .diff-dot { background: var(--hard); }
+
+    .diff-btn.selected[data-diff="easy"] {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: var(--easy);
+    }
+    .diff-btn.selected[data-diff="medium"] {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--medium);
+    }
+    .diff-btn.selected[data-diff="hard"] {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: var(--hard);
+    }
+
+    .diff-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .diff-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .diff-left {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .diff-left.empty {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+    }
+
+    .diff-left.recyclable {
+      background: var(--warning-soft);
+      color: #FDE68A;
+    }
+
+    .alert-box {
+      background: var(--warning-soft);
+      border: 1.5px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alert-box.danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .alert-text {
+      font-size: 13px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       ۷. کارت کلمه مخفی و آماده‌باش (Ready)
+       ========================================================================== */
+    .word-stage-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+      min-height: 270px;
+      background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      position: relative;
+      gap: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .pill.easy { background: rgba(34, 197, 94, 0.16); color: #86EFAC; }
+    .pill.medium { background: rgba(245, 158, 11, 0.16); color: #FDE68A; }
+    .pill.hard { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; }
+
+    .secret-shield {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      display: grid;
+      place-items: center;
+      margin: 4px 0;
+    }
+
+    .word-display {
+      font-size: clamp(28px, 8vw, 38px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      margin: 6px 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      width: 100%;
+      word-break: break-word;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 300px;
+    }
+
+    /* ==========================================================================
+       ۸. صفحه اجرای نوبت و تایمر معکوس (Playing)
+       ========================================================================== */
+    .playing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    .word-peek-bar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-peek-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .word-peek-text.masked {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .peek-toggle-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      color: var(--primary-light);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .timer-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+      gap: 14px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 10;
+    }
+
+    .timer-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.15s linear, stroke 0.25s ease;
+    }
+
+    .timer-ring-wrap.warning .timer-progress { stroke: var(--warning); }
+    .timer-ring-wrap.danger .timer-progress { stroke: var(--danger); }
+    .timer-ring-wrap.paused .timer-progress { stroke: var(--text-muted); }
+
+    .timer-center {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .timer-digits {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+      color: #fff;
+      display: block;
+    }
+
+    .timer-ring-wrap.danger .timer-digits {
+      color: #FCA5A5;
+      animation: pulseUrgent 0.8s infinite alternate;
+    }
+
+    .timer-status-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .timer-ring-wrap.paused .timer-status-tag {
+      background: var(--warning-soft);
+      color: #FBBF24;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .modifiers-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .mod-chip {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .mod-chip .lbl { color: var(--text-muted); }
+    .mod-chip .val { font-weight: 800; color: var(--text); }
+    .mod-chip.active-neg .val { color: #FCA5A5; }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .foul-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .foul-group .btn {
+      flex: 1;
+    }
+
+    .foul-undo-btn {
+      width: 48px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      background: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 18px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ۹. خلاصه پایان نوبت و جدول نتایج نهایی (Summary / Game Over)
+       ========================================================================== */
+    .result-hero {
+      text-align: center;
+      padding: 22px 18px;
+    }
+
+    .result-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+
+    .result-icon.win { background: var(--success-soft); color: var(--success); }
+    .result-icon.fail { background: var(--danger-soft); color: var(--danger); }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .result-word-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .breakdown-row.total {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      padding-top: 4px;
+    }
+
+    .pts-pos { color: #34D399; font-weight: 800; }
+    .pts-neg { color: #FCA5A5; font-weight: 800; }
+    .pts-zero { color: var(--text-muted); font-weight: 800; }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .lb-row.rank-1 {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.05));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .lb-row.active-team {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary-light);
+    }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .lb-rank {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .lb-row.rank-1 .lb-rank {
+      background: var(--warning);
+      color: #0B0E14;
+    }
+
+    .lb-name {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-score {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ۱۰. مودال‌ها (بانک کلمات، جدول امتیاز، تاییدیه سفارشی) و Toast
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(var(--safe-bottom) + 12px);
+    }
+
+    .modal-backdrop.centered {
+      align-items: center;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .diff-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .diff-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .segment-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .segment-control.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .segment-btn {
+      min-height: 40px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .segment-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .speed-preview {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .lock-info-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .lock-info-line strong {
+      color: var(--primary-light);
+      font-weight: 800;
+    }
+
+    .code-textarea {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px !important;
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: #1E293B;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success { border-color: var(--success); background: #064E3B; }
+    .toast.error { border-color: var(--danger); background: #7F1D1D; }
+    .toast.warning { border-color: var(--warning); background: #78350F; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    .cat-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .cat-stat-mini {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- اعلان سبک بالای صفحه (جایگزین alert مرورگر) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- نوار بالایی ثابت -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ادابازی</h1>
+          <p class="brand-sub">پانتومیم آفلاین • نسخه ۱.۱</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnSoundToggle" class="icon-btn" title="صدا" aria-label="تغییر وضعیت صدای تایمر">
+          <span id="soundIcon">🔔</span>
+        </button>
+        <button id="btnOpenScoreboard" class="icon-btn hidden" aria-label="جدول امتیازات">
+          <span>جدول</span>
+        </button>
+        <button id="btnOpenWordBank" class="icon-btn accent" aria-label="مدیریت بانک کلمات">
+          <span>بانک کلمات</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- محتوای اصلی پویا بر اساس مرحله بازی -->
+    <main id="appRoot" class="main-content"></main>
+  </div>
+
+  <!-- مودال مدیریت بانک کلمات -->
+  <div id="wordBankModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wbModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="wbModalTitle" class="modal-title">مدیریت بانک کلمات</h2>
+        <button id="btnCloseWordBank" class="modal-close" aria-label="بستن">×</button>
+      </div>
+      <div id="wordBankModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- مودال جدول امتیازات حین بازی -->
+  <div id="scoreboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sbModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="sbModalTitle" class="modal-title">جدول امتیازات</h2>
+        <button id="btnCloseScoreboard" class="modal-close" aria-label="بستن">×</button>
+      </div>
+      <div id="scoreboardModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- مودال تاییدیه سفارشی (جایگزین confirm مرورگر) -->
+  <div id="confirmModal" class="modal-backdrop centered hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-sheet" style="max-width: 360px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">تایید عملیات</h2>
+        <button id="btnConfirmCancelX" class="modal-close" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.7;"></p>
+        <div class="controls-row-2">
+          <button id="btnConfirmCancel" class="btn btn-secondary btn-sm">انصراف</button>
+          <button id="btnConfirmOk" class="btn btn-danger-solid btn-sm">تایید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ورودی مخفی برای ایمپورت فایل JSON -->
+  <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+
+  <script>
+    'use strict';
+
+    /* ==========================================================================
+       ۱. ثوابت قفل‌شده بازی (دسته‌بندی‌ها، سطوح سختی، پروفایل سرعت و کلیدها)
+       ========================================================================== */
+    const CATEGORIES = [
+      'عمومی',
+      'فیلم و سینما',
+      'خوراکی',
+      'ورزش',
+      'اماکن و مشاغل',
+      'علمی',
+      'مشاهیر',
+      'ضرب‌المثل',
+      'حیوانات و طبیعت',
+      'اشیا و وسایل',
+      'موسیقی و هنر',
+      'موقعیت‌های طنز'
+    ];
+
+    const DIFFICULTIES = {
+      easy:   { key: 'easy',   label: 'آسان',  baseScore: 2, seconds: 60,  color: 'var(--easy)' },
+      medium: { key: 'medium', label: 'متوسط', baseScore: 4, seconds: 90,  color: 'var(--medium)' },
+      hard:   { key: 'hard',   label: 'سخت',   baseScore: 6, seconds: 120, color: 'var(--hard)' }
+    };
+
+    const SPEED_PROFILES = {
+      fast:     { key: 'fast',     label: 'سریع',      seconds: { easy: 45, medium: 60,  hard: 90  } },
+      standard: { key: 'standard', label: 'استاندارد', seconds: { easy: 60, medium: 90,  hard: 120 } },
+      long:     { key: 'long',     label: 'طولانی',    seconds: { easy: 90, medium: 120, hard: 150 } }
+    };
+
+    const STORAGE_KEYS = {
+      WORDS: 'adabazi_words_v1',
+      PLAYED_IDS: 'adabazi_played_ids_v1',
+      LAST_GAME_IDS: 'adabazi_last_game_ids_v11',
+      CURRENT_GAME_IDS: 'adabazi_current_game_ids_v11',
+      GAME_STATE: 'adabazi_game_state_v1',
+      SOUND_ENABLED: 'adabazi_sound_v1',
+      SCHEMA_VER: 'adabazi_schema_ver',
+      EXTERNAL_SYNCED: 'adabazi_external_synced_v1'
+    };
+
+    const CURRENT_SCHEMA_VER = '1.1';
+
+    /* ==========================================================================
+       ۲. بانک کلمات نمونه اولیه (دقیقاً ۷۲ کلمه باکیفیت: ۶ کلمه برای هر ۱۲ دسته)
+       هر دسته: ۲ آسان، ۲ متوسط، ۲ سخت (سختی صرفاً در انتزاعی بودن و دشواری اجرا)
+       ========================================================================== */
+    const DEFAULT_WORDS = [
+      // --- عمومی (۶ کلمه) ---
+      { "id": "w001", "text": "مسواک زدن", "category": "عمومی", "difficulty": "easy" },
+      { "id": "w002", "text": "چتر", "category": "عمومی", "difficulty": "easy" },
+      { "id": "w003", "text": "آسانسور", "category": "عمومی", "difficulty": "medium" },
+      { "id": "w004", "text": "کابوس", "category": "عمومی", "difficulty": "medium" },
+      { "id": "w005", "text": "نوستالژی", "category": "عمومی", "difficulty": "hard" },
+      { "id": "w006", "text": "تعارف", "category": "عمومی", "difficulty": "hard" },
+
+      // --- فیلم و سینما (۶ کلمه) ---
+      { "id": "w007", "text": "مرد عنکبوتی", "category": "فیلم و سینما", "difficulty": "easy" },
+      { "id": "w008", "text": "تایتانیک", "category": "فیلم و سینما", "difficulty": "easy" },
+      { "id": "w009", "text": "کلاه قرمزی", "category": "فیلم و سینما", "difficulty": "medium" },
+      { "id": "w010", "text": "هری پاتر", "category": "فیلم و سینما", "difficulty": "medium" },
+      { "id": "w011", "text": "فلش‌بک", "category": "فیلم و سینما", "difficulty": "hard" },
+      { "id": "w012", "text": "تلقین", "category": "فیلم و سینما", "difficulty": "hard" },
+
+      // --- خوراکی (۶ کلمه) ---
+      { "id": "w013", "text": "بستنی قیفی", "category": "خوراکی", "difficulty": "easy" },
+      { "id": "w014", "text": "هندوانه", "category": "خوراکی", "difficulty": "easy" },
+      { "id": "w015", "text": "قورمه‌سبزی", "category": "خوراکی", "difficulty": "medium" },
+      { "id": "w016", "text": "پاپ‌کورن", "category": "خوراکی", "difficulty": "medium" },
+      { "id": "w017", "text": "زعفران", "category": "خوراکی", "difficulty": "hard" },
+      { "id": "w018", "text": "کشک بادمجان", "category": "خوراکی", "difficulty": "hard" },
+
+      // --- ورزش (۶ کلمه) ---
+      { "id": "w019", "text": "شنا", "category": "ورزش", "difficulty": "easy" },
+      { "id": "w020", "text": "بوکس", "category": "ورزش", "difficulty": "easy" },
+      { "id": "w021", "text": "شمشیربازی", "category": "ورزش", "difficulty": "medium" },
+      { "id": "w022", "text": "صخره‌نوردی", "category": "ورزش", "difficulty": "medium" },
+      { "id": "w023", "text": "آفساید", "category": "ورزش", "difficulty": "hard" },
+      { "id": "w024", "text": "دوپینگ", "category": "ورزش", "difficulty": "hard" },
+
+      // --- اماکن و مشاغل (۶ کلمه) ---
+      { "id": "w025", "text": "آرایشگر", "category": "اماکن و مشاغل", "difficulty": "easy" },
+      { "id": "w026", "text": "آتش‌نشان", "category": "اماکن و مشاغل", "difficulty": "easy" },
+      { "id": "w027", "text": "کتابخانه", "category": "اماکن و مشاغل", "difficulty": "medium" },
+      { "id": "w028", "text": "دندانپزشک", "category": "اماکن و مشاغل", "difficulty": "medium" },
+      { "id": "w029", "text": "سفارتخانه", "category": "اماکن و مشاغل", "difficulty": "hard" },
+      { "id": "w030", "text": "دلال", "category": "اماکن و مشاغل", "difficulty": "hard" },
+
+      // --- علمی (۶ کلمه) ---
+      { "id": "w031", "text": "میکروسکوپ", "category": "علمی", "difficulty": "easy" },
+      { "id": "w032", "text": "آهن‌ربا", "category": "علمی", "difficulty": "easy" },
+      { "id": "w033", "text": "جاذبه", "category": "علمی", "difficulty": "medium" },
+      { "id": "w034", "text": "خورشیدگرفتگی", "category": "علمی", "difficulty": "medium" },
+      { "id": "w035", "text": "سیاه‌چاله", "category": "علمی", "difficulty": "hard" },
+      { "id": "w036", "text": "فتوسنتز", "category": "علمی", "difficulty": "hard" },
+
+      // --- مشاهیر (۶ کلمه) ---
+      { "id": "w037", "text": "چارلی چاپلین", "category": "مشاهیر", "difficulty": "easy" },
+      { "id": "w038", "text": "بروس لی", "category": "مشاهیر", "difficulty": "easy" },
+      { "id": "w039", "text": "آلبرت انیشتین", "category": "مشاهیر", "difficulty": "medium" },
+      { "id": "w040", "text": "تختی", "category": "مشاهیر", "difficulty": "medium" },
+      { "id": "w041", "text": "ابن سینا", "category": "مشاهیر", "difficulty": "hard" },
+      { "id": "w042", "text": "حافظ", "category": "مشاهیر", "difficulty": "hard" },
+
+      // --- ضرب‌المثل (۶ کلمه) ---
+      { "id": "w043", "text": "از کاه کوه ساختن", "category": "ضرب‌المثل", "difficulty": "easy" },
+      { "id": "w044", "text": "مرغ یک پا دارد", "category": "ضرب‌المثل", "difficulty": "easy" },
+      { "id": "w045", "text": "شتر دیدی ندیدی", "category": "ضرب‌المثل", "difficulty": "medium" },
+      { "id": "w046", "text": "آش نخورده دهان سوخته", "category": "ضرب‌المثل", "difficulty": "medium" },
+      { "id": "w047", "text": "نوشدارو پس از مرگ", "category": "ضرب‌المثل", "difficulty": "hard" },
+      { "id": "w048", "text": "مشت نمونه خروار", "category": "ضرب‌المثل", "difficulty": "hard" },
+
+      // --- حیوانات و طبیعت (۶ کلمه) ---
+      { "id": "w049", "text": "کانگورو", "category": "حیوانات و طبیعت", "difficulty": "easy" },
+      { "id": "w050", "text": "فیل", "category": "حیوانات و طبیعت", "difficulty": "easy" },
+      { "id": "w051", "text": "آفتاب‌پرست", "category": "حیوانات و طبیعت", "difficulty": "medium" },
+      { "id": "w052", "text": "آتشفشان", "category": "حیوانات و طبیعت", "difficulty": "medium" },
+      { "id": "w053", "text": "سراب", "category": "حیوانات و طبیعت", "difficulty": "hard" },
+      { "id": "w054", "text": "کوچ پرندگان", "category": "حیوانات و طبیعت", "difficulty": "hard" },
+
+      // --- اشیا و وسایل (۶ کلمه) ---
+      { "id": "w055", "text": "قیچی", "category": "اشیا و وسایل", "difficulty": "easy" },
+      { "id": "w056", "text": "سشوار", "category": "اشیا و وسایل", "difficulty": "easy" },
+      { "id": "w057", "text": "چرخ خیاطی", "category": "اشیا و وسایل", "difficulty": "medium" },
+      { "id": "w058", "text": "قطب‌نما", "category": "اشیا و وسایل", "difficulty": "medium" },
+      { "id": "w059", "text": "کلید یدک", "category": "اشیا و وسایل", "difficulty": "hard" },
+      { "id": "w060", "text": "جعبه سیاه", "category": "اشیا و وسایل", "difficulty": "hard" },
+
+      // --- موسیقی و هنر (۶ کلمه) ---
+      { "id": "w061", "text": "ویولن", "category": "موسیقی و هنر", "difficulty": "easy" },
+      { "id": "w062", "text": "نقاشی", "category": "موسیقی و هنر", "difficulty": "easy" },
+      { "id": "w063", "text": "رهبر ارکستر", "category": "موسیقی و هنر", "difficulty": "medium" },
+      { "id": "w064", "text": "مجسمه‌سازی", "category": "موسیقی و هنر", "difficulty": "medium" },
+      { "id": "w065", "text": "نت فالش", "category": "موسیقی و هنر", "difficulty": "hard" },
+      { "id": "w066", "text": "بداهه‌نوازی", "category": "موسیقی و هنر", "difficulty": "hard" },
+
+      // --- موقعیت‌های طنز (۶ کلمه) ---
+      { "id": "w067", "text": "پوست موز", "category": "موقعیت‌های طنز", "difficulty": "easy" },
+      { "id": "w068", "text": "سکسکه", "category": "موقعیت‌های طنز", "difficulty": "easy" },
+      { "id": "w069", "text": "خواب ماندن", "category": "موقعیت‌های طنز", "difficulty": "medium" },
+      { "id": "w070", "text": "جوراب سوراخ", "category": "موقعیت‌های طنز", "difficulty": "medium" },
+      { "id": "w071", "text": "خنده عصبی", "category": "موقعیت‌های طنز", "difficulty": "hard" },
+      { "id": "w072", "text": "دروغ مصلحتی", "category": "موقعیت‌های طنز", "difficulty": "hard" }
+    ];
+
+    /* ==========================================================================
+       ۳. وضعیت مرکزی اپلیکیشن (Application State)
+       ========================================================================== */
+    const state = {
+      words: [],
+      playedIds: new Set(),
+      lastGameWordIds: new Set(),
+      currentGameWordIds: new Set(),
+      soundEnabled: true,
+
+      // تنظیمات اولیه
+      setupTeams: ['تیم ۱', 'تیم ۲'],
+      setupRounds: 3,
+      speedProfile: 'standard', // 'fast' | 'standard' | 'long'
+
+      // وضعیت بازی فعال
+      screen: 'setup', // 'setup' | 'pick' | 'ready' | 'playing' | 'summary' | 'gameover'
+      teams: [],       // [{ id, name, score }]
+      totalRounds: 3,
+      currentRound: 1,
+      currentTeamIndex: 0,
+      isContinuedGame: false,
+      selectedCategory: CATEGORIES[0],
+      selectedDifficulty: 'easy',
+      importMode: 'append', // 'append' | 'replace'
+
+      // وضعیت نوبت فعال
+      turn: {
+        word: null,
+        revealedOnce: false,
+        wordVisible: false,
+        totalSeconds: 60,
+        remainingMs: 60000,
+        isRunning: false,
+        endTimestamp: null,
+        fouls: 0,
+        swapped: false,
+        result: null
+      }
+    };
+
+    // متغیرهای اجرایی تایمر، صدا و مودال‌ها
+    let timerIntervalId = null;
+    let toastTimeoutId = null;
+    let confirmCallback = null;
+    let audioCtx = null;
+    let lastBeepSecond = null;
+
+    /* ==========================================================================
+       ۴. توابع کمکی (اعداد فارسی، ایمن‌سازی متن، زمان، صدا، Toast و تاییدیه)
+       ========================================================================== */
+    const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatClock(totalSeconds) {
+      const safeSec = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      const raw = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      return toFa(raw);
+    }
+
+    /**
+     * دریافت زمان مجاز هر سطح سختی بر اساس پروفایل سرعت انتخاب‌شده
+     */
+    function getDifficultySeconds(diffKey) {
+      const profile = SPEED_PROFILES[state.speedProfile] || SPEED_PROFILES.standard;
+      return profile.seconds[diffKey] || DIFFICULTIES[diffKey].seconds;
+    }
+
+    /**
+     * تولید صدای بوق بسیار سبک و ۱۰۰٪ آفلاین با Web Audio API (بدون فایل صوتی خارجی)
+     */
+    function playTone(freq, durationSec, type = 'sine', volume = 0.14) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durationSec);
+      } catch (_) {
+        // در صورت محدودیت مرورگر، بدون خطا نادیده گرفته می‌شود
+      }
+    }
+
+    function unlockAudio() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (_) {}
+    }
+
+    function showToast(message, type = 'default') {
+      const toastEl = document.getElementById('toast');
+      toastEl.textContent = message;
+      toastEl.className = `toast ${type !== 'default' ? type : ''}`;
+      // اجبار به بازپخش انیمیشن
+      void toastEl.offsetWidth;
+      toastEl.classList.add('show');
+
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2800);
+    }
+
+    function openConfirm({ title, message, okText = 'تایید', danger = true, onConfirm }) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('btnConfirmOk');
+      okBtn.textContent = okText;
+      okBtn.className = `btn btn-sm ${danger ? 'btn-danger-solid' : 'btn-primary'}`;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    /* ==========================================================================
+       ۵. مدیریت ذخیره‌سازی محلی (LocalStorage) با محافظت خطا
+       ========================================================================== */
+    function isValidWordObj(item) {
+      return (
+        item &&
+        typeof item === 'object' &&
+        typeof item.text === 'string' &&
+        item.text.trim().length > 0 &&
+        CATEGORIES.includes(item.category) &&
+        Object.prototype.hasOwnProperty.call(DIFFICULTIES, item.difficulty)
+      );
+    }
+
+    function loadPersistedData() {
+      // ۱. بارگذاری بانک کلمات + ادغام هوشمند ۴ دسته جدید هنگام ارتقا از نسخه ۱.۰ به ۱.۱
+      try {
+        const rawWords = localStorage.getItem(STORAGE_KEYS.WORDS);
+        const savedSchemaVer = localStorage.getItem(STORAGE_KEYS.SCHEMA_VER);
+
+        if (rawWords) {
+          const parsed = JSON.parse(rawWords);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const valid = parsed.filter(isValidWordObj).map((w, idx) => ({
+              id: (typeof w.id === 'string' && w.id.trim()) ? w.id.trim() : `w_auto_${idx + 1}`,
+              text: w.text.trim(),
+              category: w.category,
+              difficulty: w.difficulty
+            }));
+            state.words = valid.length > 0 ? valid : DEFAULT_WORDS.map(w => ({ ...w }));
+          } else {
+            state.words = DEFAULT_WORDS.map(w => ({ ...w }));
+          }
+        } else {
+          state.words = DEFAULT_WORDS.map(w => ({ ...w }));
+        }
+
+        // اگر کاربر از نسخه ۱.۰ (۴۸ کلمه‌ای) ارتقا داده، کلمات ۴ دسته جدید را بدون حذف کلمات قبلی اضافه می‌کنیم
+        if (savedSchemaVer !== CURRENT_SCHEMA_VER) {
+          const existingIds = new Set(state.words.map(w => w.id));
+          const existingKeys = new Set(state.words.map(w => `${w.category}|${w.difficulty}|${w.text}`));
+          const newCategoryNames = new Set(['حیوانات و طبیعت', 'اشیا و وسایل', 'موسیقی و هنر', 'موقعیت‌های طنز']);
+
+          DEFAULT_WORDS.forEach((dw) => {
+            if (!newCategoryNames.has(dw.category)) return;
+            const key = `${dw.category}|${dw.difficulty}|${dw.text}`;
+            if (!existingIds.has(dw.id) && !existingKeys.has(key)) {
+              state.words.push({ ...dw });
+              existingIds.add(dw.id);
+              existingKeys.add(key);
+            }
+          });
+
+          localStorage.setItem(STORAGE_KEYS.WORDS, JSON.stringify(state.words));
+          localStorage.setItem(STORAGE_KEYS.SCHEMA_VER, CURRENT_SCHEMA_VER);
+        }
+      } catch (_) {
+        state.words = DEFAULT_WORDS.map(w => ({ ...w }));
+      }
+
+      // ۲. بارگذاری شناسه کلمات دیده‌شده و لایه قفل بازی قبل / بازی فعلی
+      try {
+        const rawPlayed = localStorage.getItem(STORAGE_KEYS.PLAYED_IDS);
+        if (rawPlayed) {
+          const parsedPlayed = JSON.parse(rawPlayed);
+          if (Array.isArray(parsedPlayed)) {
+            state.playedIds = new Set(parsedPlayed.filter(id => typeof id === 'string'));
+          }
+        }
+      } catch (_) {
+        state.playedIds = new Set();
+      }
+
+      try {
+        const rawLastGame = localStorage.getItem(STORAGE_KEYS.LAST_GAME_IDS);
+        if (rawLastGame) {
+          const parsedLast = JSON.parse(rawLastGame);
+          if (Array.isArray(parsedLast)) {
+            state.lastGameWordIds = new Set(parsedLast.filter(id => typeof id === 'string'));
+          }
+        }
+      } catch (_) {
+        state.lastGameWordIds = new Set();
+      }
+
+      try {
+        const rawCurGame = localStorage.getItem(STORAGE_KEYS.CURRENT_GAME_IDS);
+        if (rawCurGame) {
+          const parsedCur = JSON.parse(rawCurGame);
+          if (Array.isArray(parsedCur)) {
+            state.currentGameWordIds = new Set(parsedCur.filter(id => typeof id === 'string'));
+          }
+        }
+      } catch (_) {
+        state.currentGameWordIds = new Set();
+      }
+
+      // ۳. بارگذاری تنظیم صدا
+      try {
+        const rawSound = localStorage.getItem(STORAGE_KEYS.SOUND_ENABLED);
+        if (rawSound !== null) state.soundEnabled = rawSound === 'true';
+      } catch (_) {}
+
+      // ۴. بازیابی آخرین بازی در جریان (در صورت رفرش تصادفی سافاری)
+      try {
+        const rawGame = localStorage.getItem(STORAGE_KEYS.GAME_STATE);
+        if (rawGame) {
+          const saved = JSON.parse(rawGame);
+          if (saved && Array.isArray(saved.setupTeams) && saved.setupTeams.length >= 2) {
+            state.setupTeams = saved.setupTeams.slice(0, 6);
+          }
+          if (saved && typeof saved.setupRounds === 'number') {
+            state.setupRounds = Math.min(15, Math.max(1, saved.setupRounds));
+          }
+          if (saved && SPEED_PROFILES[saved.speedProfile]) {
+            state.speedProfile = saved.speedProfile;
+          }
+          if (saved && saved.screen && saved.screen !== 'setup' && Array.isArray(saved.teams) && saved.teams.length >= 2) {
+            state.teams = saved.teams;
+            state.totalRounds = saved.totalRounds || 3;
+            state.currentRound = saved.currentRound || 1;
+            state.currentTeamIndex = saved.currentTeamIndex || 0;
+            state.isContinuedGame = Boolean(saved.isContinuedGame);
+            state.selectedCategory = CATEGORIES.includes(saved.selectedCategory) ? saved.selectedCategory : CATEGORIES[0];
+            state.selectedDifficulty = DIFFICULTIES[saved.selectedDifficulty] ? saved.selectedDifficulty : 'easy';
+
+            // اگر وسط تایمر صفحه رفرش شد، در حالت متوقف (Paused) بازیابی شود تا زمان نسوزد
+            if (saved.screen === 'playing' && saved.turn && saved.turn.word) {
+              state.screen = 'playing';
+              state.turn = {
+                ...saved.turn,
+                isRunning: false,
+                endTimestamp: null,
+                wordVisible: false
+              };
+            } else if (saved.screen === 'ready' && saved.turn && saved.turn.word) {
+              state.screen = 'ready';
+              state.turn = {
+                ...saved.turn,
+                wordVisible: false
+              };
+            } else if (saved.screen === 'summary' && saved.turn && saved.turn.result) {
+              state.screen = 'summary';
+              state.turn = saved.turn;
+            } else if (saved.screen === 'gameover') {
+              state.screen = 'gameover';
+            } else {
+              state.screen = 'pick';
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveWordsAndHistory() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.WORDS, JSON.stringify(state.words));
+        localStorage.setItem(STORAGE_KEYS.PLAYED_IDS, JSON.stringify(Array.from(state.playedIds)));
+        localStorage.setItem(STORAGE_KEYS.LAST_GAME_IDS, JSON.stringify(Array.from(state.lastGameWordIds)));
+        localStorage.setItem(STORAGE_KEYS.CURRENT_GAME_IDS, JSON.stringify(Array.from(state.currentGameWordIds)));
+        localStorage.setItem(STORAGE_KEYS.SCHEMA_VER, CURRENT_SCHEMA_VER);
+      } catch (_) {
+        showToast('خطا در ذخیره‌سازی حافظه مرورگر', 'error');
+      }
+    }
+
+    function saveGameState() {
+      try {
+        const snapshot = {
+          setupTeams: state.setupTeams,
+          setupRounds: state.setupRounds,
+          speedProfile: state.speedProfile,
+          screen: state.screen,
+          teams: state.teams,
+          totalRounds: state.totalRounds,
+          currentRound: state.currentRound,
+          currentTeamIndex: state.currentTeamIndex,
+          isContinuedGame: state.isContinuedGame,
+          selectedCategory: state.selectedCategory,
+          selectedDifficulty: state.selectedDifficulty,
+          turn: {
+            ...state.turn,
+            // ذخیره زمان باقی‌مانده دقیق
+            remainingMs: getCurrentRemainingMs(),
+            endTimestamp: null
+          }
+        };
+        localStorage.setItem(STORAGE_KEYS.GAME_STATE, JSON.stringify(snapshot));
+      } catch (_) {}
+    }
+
+    /**
+     * همگام‌سازی خودکار/دستی بانک کلمات با فایل خارجی ./words.json
+     * در حالت file:// یا نبود اینترنت در اولین اجرا، بدون خطا روی DEFAULT_WORDS باقی می‌ماند
+     */
+    async function syncExternalWordBank(force = false) {
+      let alreadySynced = false;
+      try {
+        alreadySynced = localStorage.getItem(STORAGE_KEYS.EXTERNAL_SYNCED) === 'true';
+      } catch (_) {
+        alreadySynced = false;
+      }
+
+      if (!force && alreadySynced) return;
+
+      // جلوگیری از خطای CORS در حالت باز کردن مستقیم فایل محلی (file://)
+      if (window.location.protocol === 'file:') {
+        if (force) {
+          showToast('دسترسی به words.json در حالت فایل محلی امکان‌پذیر نیست', 'error');
+        }
+        return;
+      }
+
+      try {
+        const response = await fetch('./words.json');
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const parsed = await response.json();
+        const list = Array.isArray(parsed)
+          ? parsed
+          : (parsed && Array.isArray(parsed.words) ? parsed.words : null);
+
+        if (!list) {
+          throw new Error('Invalid JSON structure');
+        }
+
+        const seenIds = new Set();
+        const seenKeys = new Set();
+        const uniqueValidWords = [];
+
+        list.forEach((item, index) => {
+          if (!isValidWordObj(item)) return;
+          const cleanId = (typeof item.id === 'string' && item.id.trim())
+            ? item.id.trim()
+            : `ext_${index + 1}`;
+          const cleanText = item.text.trim();
+          const textKey = `${item.category}|${item.difficulty}|${cleanText}`;
+
+          if (!seenIds.has(cleanId) && !seenKeys.has(textKey)) {
+            seenIds.add(cleanId);
+            seenKeys.add(textKey);
+            uniqueValidWords.push({
+              id: cleanId,
+              text: cleanText,
+              category: item.category,
+              difficulty: item.difficulty
+            });
+          }
+        });
+
+        if (uniqueValidWords.length === 0) {
+          throw new Error('No valid words');
+        }
+
+        // جایگزینی بانک کلمات با حفظ playedIds و قفل‌ها برای آیدی‌های مشترک و پاکسازی آیدی‌های ناموجود
+        const newIdSet = new Set(uniqueValidWords.map((w) => w.id));
+        state.words = uniqueValidWords;
+        state.playedIds = new Set(Array.from(state.playedIds).filter((id) => newIdSet.has(id)));
+        state.lastGameWordIds = new Set(Array.from(state.lastGameWordIds).filter((id) => newIdSet.has(id)));
+        state.currentGameWordIds = new Set(Array.from(state.currentGameWordIds).filter((id) => newIdSet.has(id)));
+
+        saveWordsAndHistory();
+        try {
+          localStorage.setItem(STORAGE_KEYS.EXTERNAL_SYNCED, 'true');
+        } catch (_) {}
+
+        render();
+        const wbModal = document.getElementById('wordBankModal');
+        if (wbModal && !wbModal.classList.contains('hidden')) {
+          renderWordBankModalBody();
+        }
+
+        if (force) {
+          showToast(`همگام‌سازی انجام شد: ${toFa(uniqueValidWords.length)} کلمه از words.json دریافت شد`, 'success');
+        }
+      } catch (_) {
+        if (force) {
+          showToast('خطا در دسترسی به words.json یا فرمت نامعتبر فایل', 'error');
+        }
+      }
+    }
+
+    /* ==========================================================================
+       ۶. منطق بانک کلمات و سیستم ضدتکرار دولایه (با بازیافت هوشمند)
+       ========================================================================== */
+    function isWordLockedInRecentGames(wordId) {
+      return state.currentGameWordIds.has(wordId) || state.lastGameWordIds.has(wordId);
+    }
+
+    /**
+     * اولویت اول: کلمات کاملاً دیده‌نشده (نه در playedIds، نه در بازی فعلی، نه در بازی قبل)
+     */
+    function getAvailableWords(category = null, difficulty = null) {
+      return state.words.filter((w) => {
+        if (state.playedIds.has(w.id)) return false;
+        if (isWordLockedInRecentGames(w.id)) return false;
+        if (category && w.category !== category) return false;
+        if (difficulty && w.difficulty !== difficulty) return false;
+        return true;
+      });
+    }
+
+    /**
+     * اولویت دوم (قابل بازیافت هوشمند): کلمات بازی‌های قدیمی‌تر که در بازی فعلی و بازی قبل نیستند
+     */
+    function getRecyclableWords(category = null, difficulty = null) {
+      return state.words.filter((w) => {
+        if (!state.playedIds.has(w.id)) return false;
+        if (isWordLockedInRecentGames(w.id)) return false;
+        if (category && w.category !== category) return false;
+        if (difficulty && w.difficulty !== difficulty) return false;
+        return true;
+      });
+    }
+
+    function getTotalWords(category = null, difficulty = null) {
+      return state.words.filter((w) => {
+        if (category && w.category !== category) return false;
+        if (difficulty && w.difficulty !== difficulty) return false;
+        return true;
+      });
+    }
+
+    /**
+     * بازیافت هوشمند یک دسته/سطح: آزادسازی کلمات قدیمی‌تر با حفظ کامل قفل بازی قبل و فعلی
+     */
+    function smartRecyclePool(category, difficulty) {
+      const recyclable = getRecyclableWords(category, difficulty);
+      if (recyclable.length === 0) return 0;
+      recyclable.forEach((w) => {
+        state.playedIds.delete(w.id);
+      });
+      saveWordsAndHistory();
+      return recyclable.length;
+    }
+
+    /**
+     * انتخاب تصادفی کلمه با ضدتکرار دولایه و بازیافت هوشمند خودکار در صورت نیاز
+     */
+    function pickRandomWord(category, difficulty) {
+      let pool = getAvailableWords(category, difficulty);
+      let recycled = false;
+
+      if (pool.length === 0) {
+        const freedCount = smartRecyclePool(category, difficulty);
+        if (freedCount > 0) {
+          pool = getAvailableWords(category, difficulty);
+          recycled = true;
+        }
+      }
+
+      if (pool.length === 0) return { word: null, recycled: false };
+      const randomIdx = Math.floor(Math.random() * pool.length);
+      return { word: pool[randomIdx], recycled };
+    }
+
+    /**
+     * انتقال کلمات بازی فعلی به قفل بازی قبل (در پایان بازی یا شروع بازی جدید از Setup)
+     */
+    function rotateCurrentGameToLastGame(mergeWithExistingLast = false) {
+      if (state.currentGameWordIds.size === 0) return;
+      if (mergeWithExistingLast) {
+        state.currentGameWordIds.forEach((id) => state.lastGameWordIds.add(id));
+      } else {
+        state.lastGameWordIds = new Set(state.currentGameWordIds);
+      }
+      state.currentGameWordIds.clear();
+      saveWordsAndHistory();
+    }
+
+    /**
+     * ریست تاریخچه کلمات دیده‌شده
+     * به‌صورت پیش‌فرض قفل بازی قبل (lastGameWordIds) را حفظ می‌کند تا تکرار رخ ندهد
+     */
+    function resetPlayedHistory(category = null, difficulty = null, unlockLastGame = false) {
+      if (!category && !difficulty) {
+        state.playedIds.clear();
+        if (unlockLastGame) {
+          state.lastGameWordIds.clear();
+        }
+      } else {
+        state.words.forEach((w) => {
+          const catMatch = !category || w.category === category;
+          const diffMatch = !difficulty || w.difficulty === difficulty;
+          if (catMatch && diffMatch) {
+            state.playedIds.delete(w.id);
+            if (unlockLastGame) {
+              state.lastGameWordIds.delete(w.id);
+            }
+          }
+        });
+      }
+      saveWordsAndHistory();
+    }
+
+    function getLockedLastGameCount() {
+      const validIds = new Set(state.words.map(w => w.id));
+      let count = 0;
+      state.lastGameWordIds.forEach((id) => {
+        if (validIds.has(id)) count += 1;
+      });
+      return count;
+    }
+
+    /* ==========================================================================
+       ۷. منطق تایمر دقیق (مبتنی بر Timestamp برای جلوگیری از تاخیر Safari)
+       ========================================================================== */
+    function getCurrentRemainingMs() {
+      if (state.turn.isRunning && state.turn.endTimestamp !== null) {
+        return Math.max(0, state.turn.endTimestamp - Date.now());
+      }
+      return Math.max(0, state.turn.remainingMs);
+    }
+
+    function getDisplayedSeconds() {
+      return Math.ceil(getCurrentRemainingMs() / 1000);
+    }
+
+    function stopTimerLoop() {
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    function startTimer() {
+      unlockAudio();
+      const turnSeconds = getDifficultySeconds(state.selectedDifficulty);
+      state.screen = 'playing';
+      state.turn.totalSeconds = turnSeconds;
+      state.turn.remainingMs = turnSeconds * 1000;
+      state.turn.isRunning = true;
+      state.turn.endTimestamp = Date.now() + state.turn.remainingMs;
+      state.turn.wordVisible = false; // در حین اجرا برای امنیت بیشتر کلمه مخفی است و با دکمه «نمایش» دیده می‌شود
+      state.turn.fouls = 0;
+      state.turn.swapped = false;
+      state.turn.result = null;
+      lastBeepSecond = null;
+
+      playTone(660, 0.12, 'sine', 0.14);
+      saveGameState();
+      render();
+      runTimerLoop();
+    }
+
+    function togglePauseTimer() {
+      unlockAudio();
+      if (state.turn.isRunning) {
+        state.turn.remainingMs = getCurrentRemainingMs();
+        state.turn.isRunning = false;
+        state.turn.endTimestamp = null;
+        stopTimerLoop();
+        playTone(420, 0.09, 'triangle', 0.1);
+      } else {
+        state.turn.isRunning = true;
+        state.turn.endTimestamp = Date.now() + state.turn.remainingMs;
+        playTone(580, 0.09, 'triangle', 0.1);
+        runTimerLoop();
+      }
+      saveGameState();
+      updateTimerDom();
+      renderPlayingControls();
+    }
+
+    function runTimerLoop() {
+      stopTimerLoop();
+      timerIntervalId = setInterval(() => {
+        if (!state.turn.isRunning || state.screen !== 'playing') {
+          stopTimerLoop();
+          return;
+        }
+        const remMs = getCurrentRemainingMs();
+        const sec = Math.ceil(remMs / 1000);
+
+        // صدای تیک آرام برای ۵ ثانیه پایانی
+        if (sec > 0 && sec <= 5 && sec !== lastBeepSecond) {
+          lastBeepSecond = sec;
+          playTone(880, 0.08, 'sine', 0.12);
+        }
+
+        if (remMs <= 0) {
+          state.turn.remainingMs = 0;
+          state.turn.isRunning = false;
+          state.turn.endTimestamp = null;
+          stopTimerLoop();
+          playTone(260, 0.45, 'sawtooth', 0.16);
+          finishTurn(false, 'وقت تمام شد');
+          return;
+        }
+
+        updateTimerDom();
+      }, 100);
+    }
+
+    /**
+     * بروزرسانی سریع DOM تایمر بدون رندر مجدد کل صفحه (نرم و بدون پرش در iOS)
+     */
+    function updateTimerDom() {
+      const digitsEl = document.getElementById('timerDigits');
+      const ringWrap = document.getElementById('timerRingWrap');
+      const progressCircle = document.getElementById('timerProgressCircle');
+      const statusTag = document.getElementById('timerStatusTag');
+      if (!digitsEl || !ringWrap || !progressCircle || !statusTag) return;
+
+      const remMs = getCurrentRemainingMs();
+      const totalMs = state.turn.totalSeconds * 1000;
+      const dispSec = Math.ceil(remMs / 1000);
+
+      digitsEl.textContent = formatClock(dispSec);
+
+      const radius = 98;
+      const circumference = 2 * Math.PI * radius;
+      const ratio = totalMs > 0 ? Math.max(0, Math.min(1, remMs / totalMs)) : 0;
+      progressCircle.style.strokeDashoffset = String(circumference * (1 - ratio));
+
+      ringWrap.classList.remove('warning', 'danger', 'paused');
+      if (!state.turn.isRunning) {
+        ringWrap.classList.add('paused');
+        statusTag.textContent = 'متوقف شده';
+      } else if (dispSec <= 10) {
+        ringWrap.classList.add('danger');
+        statusTag.textContent = 'ثانیه‌های پایانی!';
+      } else if (dispSec <= 25) {
+        ringWrap.classList.add('warning');
+        statusTag.textContent = 'در حال اجرا';
+      } else {
+        statusTag.textContent = 'در حال اجرا';
+      }
+    }
+
+    /* ==========================================================================
+       ۸. منطق امتیازدهی، خطا، تعویض کلمه و جریان نوبت‌ها
+       ========================================================================== */
+    function addFoul() {
+      state.turn.fouls += 1;
+      playTone(220, 0.11, 'square', 0.09);
+      saveGameState();
+      renderPlayingModifiers();
+      renderPlayingControls();
+      showToast(`خطا ثبت شد (جمع خطاها: ${toFa(state.turn.fouls)})`, 'warning');
+    }
+
+    function undoFoul() {
+      if (state.turn.fouls <= 0) return;
+      state.turn.fouls -= 1;
+      saveGameState();
+      renderPlayingModifiers();
+      renderPlayingControls();
+      showToast('یک خطا کم شد');
+    }
+
+    function swapCurrentWord() {
+      if (state.turn.swapped) return;
+
+      const { word: replacement, recycled } = pickRandomWord(state.selectedCategory, state.selectedDifficulty);
+      if (!replacement) {
+        showToast('کلمه آزاد دیگری در این دسته و سطح وجود ندارد!', 'error');
+        return;
+      }
+
+      state.playedIds.add(replacement.id);
+      state.currentGameWordIds.add(replacement.id);
+      saveWordsAndHistory();
+
+      state.turn.word = replacement;
+      state.turn.swapped = true;
+      state.turn.wordVisible = true; // نمایش خودکار کلمه جدید برای اجراکننده
+      playTone(520, 0.12, 'triangle', 0.12);
+      saveGameState();
+
+      renderPlayingWordBar();
+      renderPlayingModifiers();
+      renderPlayingControls();
+      showToast(
+        recycled ? 'کلمه تعویض شد با بازیافت هوشمند (۱- امتیاز)' : 'کلمه تعویض شد (۱- امتیاز)',
+        'warning'
+      );
+    }
+
+    function finishTurn(guessed, reasonText = '') {
+      stopTimerLoop();
+      const remainingSeconds = getDisplayedSeconds();
+      state.turn.remainingMs = getCurrentRemainingMs();
+      state.turn.isRunning = false;
+      state.turn.endTimestamp = null;
+
+      const diff = DIFFICULTIES[state.selectedDifficulty];
+      const baseScore = diff.baseScore;
+      let speedBonus = 0;
+      let swapPenalty = state.turn.swapped ? 1 : 0;
+      let rawScore = 0;
+      let finalScore = 0;
+      let floorApplied = false;
+
+      if (guessed) {
+        // فرمول دقیق: امتیاز پایه + Math.floor(ثانیه باقی‌مانده / 30) - خطاها - تعویض (در صورت استفاده)
+        speedBonus = Math.floor(remainingSeconds / 30);
+        rawScore = baseScore + speedBonus - state.turn.fouls - swapPenalty;
+        if (rawScore < 1) {
+          finalScore = 1;
+          floorApplied = true;
+        } else {
+          finalScore = rawScore;
+        }
+        playTone(784, 0.12, 'sine', 0.14);
+        setTimeout(() => playTone(1046, 0.22, 'sine', 0.15), 110);
+      } else {
+        finalScore = 0;
+      }
+
+      // افزودن امتیاز به تیم فعلی
+      state.teams[state.currentTeamIndex].score += finalScore;
+
+      state.turn.result = {
+        guessed,
+        reason: guessed ? 'حدس درست!' : (reasonText || 'انصراف / پایان وقت'),
+        baseScore,
+        speedBonus,
+        fouls: state.turn.fouls,
+        swapPenalty,
+        rawScore,
+        finalScore,
+        floorApplied,
+        remainingSeconds,
+        wordText: state.turn.word ? state.turn.word.text : '',
+        category: state.selectedCategory,
+        difficulty: state.selectedDifficulty
+      };
+
+      state.screen = 'summary';
+      saveGameState();
+      render();
+    }
+
+    function proceedToNextTurn() {
+      const nextTeamIdx = state.currentTeamIndex + 1;
+      if (nextTeamIdx < state.teams.length) {
+        state.currentTeamIndex = nextTeamIdx;
+        state.screen = 'pick';
+      } else if (state.currentRound < state.totalRounds) {
+        state.currentRound += 1;
+        state.currentTeamIndex = 0;
+        state.screen = 'pick';
+      } else {
+        // پایان بازی: انتقال کلمات این بازی به قفل بازی قبل برای تضمین عدم تکرار در بازی بعدی
+        rotateCurrentGameToLastGame(state.isContinuedGame);
+        state.screen = 'gameover';
+      }
+
+      const defaultSec = getDifficultySeconds(state.selectedDifficulty);
+      // پاکسازی وضعیت نوبت قبلی
+      state.turn = {
+        word: null,
+        revealedOnce: false,
+        wordVisible: false,
+        totalSeconds: defaultSec,
+        remainingMs: defaultSec * 1000,
+        isRunning: false,
+        endTimestamp: null,
+        fouls: 0,
+        swapped: false,
+        result: null
+      };
+
+      saveGameState();
+      render();
+    }
+
+    function continueNewRound() {
+      // ادامه دور جدید با حفظ تمام تیم‌ها و امتیازها
+      state.totalRounds += 1;
+      state.currentRound = state.totalRounds;
+      state.currentTeamIndex = 0;
+      state.isContinuedGame = true;
+      state.screen = 'pick';
+      saveGameState();
+      render();
+      showToast(`دور ${toFa(state.currentRound)} آغاز شد!`, 'success');
+    }
+
+    function startNewGameFromSetup() {
+      // اگر از بازی قبلی/نیمه‌تمام کلماتی در بازی فعلی مانده، به قفل بازی قبل منتقل شوند
+      rotateCurrentGameToLastGame(false);
+
+      const cleanTeams = state.setupTeams.map((name, i) => ({
+        id: `t_${i + 1}`,
+        name: name.trim() || `تیم ${toFa(i + 1)}`,
+        score: 0
+      }));
+
+      state.teams = cleanTeams;
+      state.totalRounds = state.setupRounds;
+      state.currentRound = 1;
+      state.currentTeamIndex = 0;
+      state.isContinuedGame = false;
+      state.selectedCategory = CATEGORIES[0];
+      state.selectedDifficulty = 'easy';
+      state.screen = 'pick';
+      saveGameState();
+      render();
+    }
+
+    function abortGameToSetup() {
+      stopTimerLoop();
+      state.screen = 'setup';
+      state.teams = [];
+      saveGameState();
+      closeScoreboardModal();
+      render();
+    }
+
+    /* ==========================================================================
+       ۹. رندر صفحات (View Renderers)
+       ========================================================================== */
+    function render() {
+      const root = document.getElementById('appRoot');
+      const sbBtn = document.getElementById('btnOpenScoreboard');
+      const soundIcon = document.getElementById('soundIcon');
+
+      soundIcon.textContent = state.soundEnabled ? '🔔' : '🔕';
+
+      // نمایش دکمه جدول در حین بازی (به‌جز صفحه تنظیمات و پایان بازی)
+      if (state.screen === 'setup' || state.screen === 'gameover') {
+        sbBtn.classList.add('hidden');
+      } else {
+        sbBtn.classList.remove('hidden');
+      }
+
+      if (state.screen === 'setup') renderSetup(root);
+      else if (state.screen === 'pick') renderPick(root);
+      else if (state.screen === 'ready') renderReady(root);
+      else if (state.screen === 'playing') renderPlaying(root);
+      else if (state.screen === 'summary') renderSummary(root);
+      else if (state.screen === 'gameover') renderGameOver(root);
+    }
+
+    /* --- صفحه ۱: راه‌اندازی بازی (Setup) --- */
+    function renderSetup(root) {
+      const totalWords = state.words.length;
+      const remainingWords = getAvailableWords().length;
+      const activeProfile = SPEED_PROFILES[state.speedProfile] || SPEED_PROFILES.standard;
+
+      root.innerHTML = `
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">تیم‌ها (${toFa(state.setupTeams.length)} از ۶)</h2>
+            <span class="section-meta">حداقل ۲ و حداکثر ۶ تیم</span>
+          </div>
+
+          <div class="team-list" id="setupTeamList">
+            ${state.setupTeams.map((name, idx) => `
+              <div class="team-row">
+                <div class="team-index tabular">${toFa(idx + 1)}</div>
+                <input
+                  type="text"
+                  maxlength="24"
+                  value="${escapeHtml(name)}"
+                  placeholder="نام تیم ${toFa(idx + 1)}"
+                  data-team-idx="${idx}"
+                  class="setup-team-input"
+                />
+                <button
+                  type="button"
+                  class="remove-team-btn"
+                  data-remove-team="${idx}"
+                  ${state.setupTeams.length <= 2 ? 'disabled' : ''}
+                  aria-label="حذف تیم ${toFa(idx + 1)}"
+                >×</button>
+              </div>
+            `).join('')}
+          </div>
+
+          ${state.setupTeams.length < 6 ? `
+            <button type="button" id="btnAddTeam" class="btn btn-ghost btn-sm">
+              + افزودن تیم جدید
+            </button>
+          ` : ''}
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">سرعت و زمان‌بندی بازی</h2>
+            <span class="section-meta">${activeProfile.label}</span>
+          </div>
+
+          <div class="segment-control cols-3" role="radiogroup" aria-label="سرعت و زمان‌بندی بازی">
+            ${Object.values(SPEED_PROFILES).map((p) => `
+              <button
+                type="button"
+                class="segment-btn ${state.speedProfile === p.key ? 'active' : ''}"
+                data-speed-profile="${p.key}"
+                aria-pressed="${state.speedProfile === p.key}"
+              >
+                ${p.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="speed-preview tabular">
+            آسان <strong>${toFa(activeProfile.seconds.easy)}</strong> ثانیه &nbsp;|&nbsp;
+            متوسط <strong>${toFa(activeProfile.seconds.medium)}</strong> ثانیه &nbsp;|&nbsp;
+            سخت <strong>${toFa(activeProfile.seconds.hard)}</strong> ثانیه
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">تعداد دورهای بازی</h2>
+            <span class="section-meta">در پایان می‌توانید دور جدید اضافه کنید</span>
+          </div>
+          <div class="stepper">
+            <button type="button" id="btnRoundsDec" class="stepper-btn" ${state.setupRounds <= 1 ? 'disabled' : ''} aria-label="کاهش دور">−</button>
+            <div class="stepper-val">
+              <span class="stepper-num tabular">${toFa(state.setupRounds)}</span>
+              <span class="stepper-label">دور برای هر تیم</span>
+            </div>
+            <button type="button" id="btnRoundsInc" class="stepper-btn" ${state.setupRounds >= 15 ? 'disabled' : ''} aria-label="افزایش دور">+</button>
+          </div>
+        </section>
+
+        <section class="card" style="padding: 14px 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-size:13px; font-weight:700;">وضعیت بانک کلمات</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                <span class="tabular">${toFa(remainingWords)}</span> کلمه جدید آماده از <span class="tabular">${toFa(totalWords)}</span> کلمه
+              </div>
+            </div>
+            <button type="button" id="btnSetupOpenBank" class="icon-btn accent">مدیریت / JSON</button>
+          </div>
+        </section>
+
+        <div style="margin-top: auto; padding-top: 6px;">
+          <button type="button" id="btnStartGame" class="btn btn-primary">
+            شروع بازی
+          </button>
+        </div>
+      `;
+
+      // اتصال رویدادهای صفحه راه‌اندازی
+      root.querySelectorAll('.setup-team-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.teamIdx);
+          state.setupTeams[idx] = e.target.value;
+          saveGameState();
+        });
+      });
+
+      root.querySelectorAll('[data-remove-team]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.setupTeams.length <= 2) return;
+          const idx = Number(btn.dataset.removeTeam);
+          state.setupTeams.splice(idx, 1);
+          saveGameState();
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-speed-profile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.speedProfile;
+          if (!SPEED_PROFILES[key]) return;
+          state.speedProfile = key;
+          saveGameState();
+          render();
+        });
+      });
+
+      const addBtn = document.getElementById('btnAddTeam');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          if (state.setupTeams.length >= 6) return;
+          state.setupTeams.push(`تیم ${toFa(state.setupTeams.length + 1)}`);
+          saveGameState();
+          render();
+        });
+      }
+
+      document.getElementById('btnRoundsDec').addEventListener('click', () => {
+        if (state.setupRounds > 1) {
+          state.setupRounds -= 1;
+          saveGameState();
+          render();
+        }
+      });
+
+      document.getElementById('btnRoundsInc').addEventListener('click', () => {
+        if (state.setupRounds < 15) {
+          state.setupRounds += 1;
+          saveGameState();
+          render();
+        }
+      });
+
+      document.getElementById('btnSetupOpenBank').addEventListener('click', openWordBankModal);
+      document.getElementById('btnStartGame').addEventListener('click', () => {
+        unlockAudio();
+        startNewGameFromSetup();
+      });
+    }
+
+    /* --- صفحه ۲: انتخاب دسته‌بندی و سطح سختی (Pick) --- */
+    function renderPick(root) {
+      const currentTeam = state.teams[state.currentTeamIndex];
+      const availableInSelection = getAvailableWords(state.selectedCategory, state.selectedDifficulty).length;
+      const recyclableInSelection = getRecyclableWords(state.selectedCategory, state.selectedDifficulty).length;
+      const totalInSelection = getTotalWords(state.selectedCategory, state.selectedDifficulty).length;
+      const canDraw = availableInSelection > 0 || recyclableInSelection > 0;
+
+      root.innerHTML = `
+        <div class="turn-banner">
+          <div style="min-width:0;">
+            <div class="turn-badge tabular">
+              دور ${toFa(state.currentRound)} از ${toFa(state.totalRounds)} • نوبت تیم
+            </div>
+            <h2 class="turn-team-name">${escapeHtml(currentTeam.name)}</h2>
+          </div>
+          <div class="turn-score-pill">
+            <span class="val tabular">${toFa(currentTeam.score)}</span>
+            <span class="lbl">امتیاز فعلی</span>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="section-header">
+            <h3 class="section-title">۱. انتخاب دسته‌بندی</h3>
+            <span class="section-meta tabular">۱۲ دسته</span>
+          </div>
+          <div class="category-grid">
+            ${CATEGORIES.map((cat) => {
+              const rem = getAvailableWords(cat).length;
+              const rec = getRecyclableWords(cat).length;
+              const tot = getTotalWords(cat).length;
+              const isSelected = state.selectedCategory === cat;
+              const isFullyLocked = rem === 0 && rec === 0;
+              return `
+                <button
+                  type="button"
+                  class="cat-btn ${isSelected ? 'selected' : ''} ${isFullyLocked ? 'exhausted' : ''}"
+                  data-cat="${escapeHtml(cat)}"
+                >
+                  <span class="cat-name">${escapeHtml(cat)}</span>
+                  <span class="cat-count tabular">
+                    ${rem > 0
+                      ? `${toFa(rem)} از ${toFa(tot)} جدید`
+                      : (rec > 0 ? `♻ ${toFa(rec)} قابل بازیافت` : 'قفل / تمام‌شده')
+                    }
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h3 class="section-title">۲. انتخاب سطح سختی</h3>
+            <span class="section-meta">${escapeHtml(state.selectedCategory)}</span>
+          </div>
+          <div class="diff-grid">
+            ${Object.values(DIFFICULTIES).map((d) => {
+              const rem = getAvailableWords(state.selectedCategory, d.key).length;
+              const rec = getRecyclableWords(state.selectedCategory, d.key).length;
+              const sec = getDifficultySeconds(d.key);
+              const isSelected = state.selectedDifficulty === d.key;
+              return `
+                <button
+                  type="button"
+                  class="diff-btn ${isSelected ? 'selected' : ''}"
+                  data-diff="${d.key}"
+                >
+                  <span class="diff-dot"></span>
+                  <span class="diff-title">${d.label}</span>
+                  <span class="diff-meta tabular">${toFa(d.baseScore)} امتیاز<br/>${toFa(sec)} ثانیه</span>
+                  <span class="diff-left tabular ${rem === 0 ? (rec > 0 ? 'recyclable' : 'empty') : ''}">
+                    ${rem > 0 ? `${toFa(rem)} کلمه` : (rec > 0 ? `♻ ${toFa(rec)} بازیافت` : '۰ کلمه')}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        ${availableInSelection === 0 ? `
+          <div class="alert-box ${totalInSelection === 0 || recyclableInSelection === 0 ? 'danger' : ''}">
+            <p class="alert-text">
+              ${totalInSelection === 0
+                ? `در دسته «${escapeHtml(state.selectedCategory)}» با سطح «${DIFFICULTIES[state.selectedDifficulty].label}» هیچ کلمه‌ای در بانک وجود ندارد. می‌توانید از مدیریت بانک کلمات فایل JSON ایمپورت کنید.`
+                : (recyclableInSelection > 0
+                  ? `کلمات کاملاً جدید این دسته و سطح تمام شده، اما ${toFa(recyclableInSelection)} کلمه از بازی‌های قدیمی‌تر در دسترس است. با بازیافت هوشمند، کلمات بازی قبلی همچنان قفل می‌مانند.`
+                  : `تمام کلمات دسته «${escapeHtml(state.selectedCategory)}» در سطح «${DIFFICULTIES[state.selectedDifficulty].label}» در بازی فعلی یا بازی قبلی اجرا و قفل شده‌اند. دسته یا سطح دیگری انتخاب کنید یا در صورت نیاز قفل را باز کنید.`
+                )
+              }
+            </p>
+            <div class="alert-actions">
+              ${recyclableInSelection > 0 ? `
+                <button type="button" id="btnSmartRecyclePool" class="btn btn-warning btn-sm" style="flex:1;">
+                  بازیافت هوشمند (حفظ قفل بازی قبل)
+                </button>
+              ` : (totalInSelection > 0 ? `
+                <button type="button" id="btnForceUnlockPool" class="btn btn-warning btn-sm" style="flex:1;">
+                  آزادسازی همین دسته و سطح
+                </button>
+              ` : '')}
+              <button type="button" id="btnResetAllHistoryInline" class="btn btn-secondary btn-sm" style="flex:1;">
+                بازیافت کل تاریخچه قدیمی
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="margin-top: auto; padding-top: 4px;">
+          <button
+            type="button"
+            id="btnDrawWord"
+            class="btn btn-primary"
+            ${!canDraw ? 'disabled' : ''}
+          >
+            ${availableInSelection === 0 && recyclableInSelection > 0 ? 'دریافت کارت کلمه (بازیافت هوشمند)' : 'دریافت کارت کلمه'}
+          </button>
+        </div>
+      `;
+
+      root.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          saveGameState();
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-diff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedDifficulty = btn.dataset.diff;
+          saveGameState();
+          render();
+        });
+      });
+
+      const smartRecycleBtn = document.getElementById('btnSmartRecyclePool');
+      if (smartRecycleBtn) {
+        smartRecycleBtn.addEventListener('click', () => {
+          const freed = smartRecyclePool(state.selectedCategory, state.selectedDifficulty);
+          showToast(`${toFa(freed)} کلمه قدیمی بازیافت شد (کلمات بازی قبل قفل ماندند)`, 'success');
+          render();
+        });
+      }
+
+      const forceUnlockBtn = document.getElementById('btnForceUnlockPool');
+      if (forceUnlockBtn) {
+        forceUnlockBtn.addEventListener('click', () => {
+          openConfirm({
+            title: 'آزادسازی کلمات قفل‌شده',
+            message: 'تمام کلمات این دسته و سطح در بازی قبلی یا فعلی بوده‌اند. آیا می‌خواهید قفل بازی قبلی برای همین دسته و سطح باز شود؟',
+            okText: 'بله، آزاد کن',
+            danger: false,
+            onConfirm: () => {
+              resetPlayedHistory(state.selectedCategory, state.selectedDifficulty, true);
+              showToast('کلمات این دسته و سطح آزاد شدند', 'success');
+              render();
+            }
+          });
+        });
+      }
+
+      const resetAllBtn = document.getElementById('btnResetAllHistoryInline');
+      if (resetAllBtn) {
+        resetAllBtn.addEventListener('click', () => {
+          openConfirm({
+            title: 'بازیافت کل تاریخچه قدیمی',
+            message: 'تاریخچه کلمات بازی‌های قدیمی‌تر پاک می‌شود تا دوباره قابل انتخاب باشند، اما کلمات بازی قبل همچنان قفل می‌مانند. ادامه می‌دهید؟',
+            okText: 'بله، بازیافت کن',
+            danger: false,
+            onConfirm: () => {
+              resetPlayedHistory(null, null, false);
+              showToast('تاریخچه قدیمی بازیافت شد (قفل بازی قبل حفظ شد)', 'success');
+              render();
+            }
+          });
+        });
+      }
+
+      document.getElementById('btnDrawWord').addEventListener('click', () => {
+        const { word: picked, recycled } = pickRandomWord(state.selectedCategory, state.selectedDifficulty);
+        if (!picked) {
+          showToast('کلمه آزادی باقی نمانده است!', 'error');
+          render();
+          return;
+        }
+        if (recycled) {
+          showToast('بازیافت هوشمند انجام شد (کلمات بازی قبل قفل ماندند)', 'warning');
+        }
+        const turnSeconds = getDifficultySeconds(state.selectedDifficulty);
+        state.turn = {
+          word: picked,
+          revealedOnce: false,
+          wordVisible: false,
+          totalSeconds: turnSeconds,
+          remainingMs: turnSeconds * 1000,
+          isRunning: false,
+          endTimestamp: null,
+          fouls: 0,
+          swapped: false,
+          result: null
+        };
+        state.screen = 'ready';
+        saveGameState();
+        render();
+      });
+    }
+
+    /* --- صفحه ۳: کارت کلمه مخفی قبل از شروع تایمر (Ready) --- */
+    function renderReady(root) {
+      const currentTeam = state.teams[state.currentTeamIndex];
+      const diff = DIFFICULTIES[state.selectedDifficulty];
+      const turnSeconds = getDifficultySeconds(state.selectedDifficulty);
+      const word = state.turn.word;
+
+      root.innerHTML = `
+        <div class="turn-banner" style="padding: 12px 16px;">
+          <div>
+            <div class="turn-badge tabular">دور ${toFa(state.currentRound)} از ${toFa(state.totalRounds)}</div>
+            <h2 class="turn-team-name" style="font-size: 19px;">${escapeHtml(currentTeam.name)}</h2>
+          </div>
+          <div class="pill ${diff.key} tabular">${diff.label} • ${toFa(diff.baseScore)} امتیاز</div>
+        </div>
+
+        <section class="word-stage-card">
+          <div class="pill-row">
+            <span class="pill">${escapeHtml(state.selectedCategory)}</span>
+            <span class="pill tabular">${toFa(turnSeconds)} ثانیه</span>
+          </div>
+
+          ${!state.turn.wordVisible ? `
+            <div class="secret-shield" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div style="font-size: 20px; font-weight: 800;">کلمه مخفی است</div>
+            <p class="hint-text">
+              گوشی را فقط دست اجراکننده بدهید تا هم‌تیمی‌ها و تیم مقابل صفحه را نبینند.
+            </p>
+            <button type="button" id="btnRevealWord" class="btn btn-primary" style="max-width: 260px; margin-top: 6px;">
+              نمایش کلمه
+            </button>
+          ` : `
+            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">کلمه شما برای اجرا:</div>
+            <div class="word-display">${escapeHtml(word.text)}</div>
+            <p class="hint-text">
+              پس از حفظ کردن کلمه، دکمه شروع تایمر را بزنید.
+            </p>
+            <button type="button" id="btnHideWord" class="btn btn-secondary btn-sm" style="max-width: 200px;">
+              مخفی کردن مجدد
+            </button>
+          `}
+        </section>
+
+        <div class="controls-stack" style="margin-top: auto;">
+          <button
+            type="button"
+            id="btnStartTimer"
+            class="btn btn-success"
+            ${!state.turn.revealedOnce ? 'disabled' : ''}
+          >
+            شروع تایمر (${toFa(turnSeconds)} ثانیه)
+          </button>
+
+          ${!state.turn.revealedOnce ? `
+            <button type="button" id="btnBackToPick" class="btn btn-ghost btn-sm">
+              بازگشت و تغییر دسته / سختی
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      const revealBtn = document.getElementById('btnRevealWord');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          // به‌محض اولین نمایش، کلمه در تاریخچه کل و لیست بازی فعلی ثبت می‌شود
+          if (!state.turn.revealedOnce && state.turn.word) {
+            state.playedIds.add(state.turn.word.id);
+            state.currentGameWordIds.add(state.turn.word.id);
+            saveWordsAndHistory();
+          }
+          state.turn.revealedOnce = true;
+          state.turn.wordVisible = true;
+          saveGameState();
+          render();
+        });
+      }
+
+      const hideBtn = document.getElementById('btnHideWord');
+      if (hideBtn) {
+        hideBtn.addEventListener('click', () => {
+          state.turn.wordVisible = false;
+          render();
+        });
+      }
+
+      document.getElementById('btnStartTimer').addEventListener('click', startTimer);
+
+      const backBtn = document.getElementById('btnBackToPick');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          state.turn.word = null;
+          state.screen = 'pick';
+          saveGameState();
+          render();
+        });
+      }
+    }
+
+    /* --- صفحه ۴: اجرای نوبت و تایمر معکوس (Playing) --- */
+    function renderPlaying(root) {
+      const currentTeam = state.teams[state.currentTeamIndex];
+      const diff = DIFFICULTIES[state.selectedDifficulty];
+      const radius = 98;
+      const circumference = 2 * Math.PI * radius;
+
+      root.innerHTML = `
+        <div class="playing-header">
+          <div style="min-width:0;">
+            <div style="font-size:11px; color:var(--text-muted);" class="tabular">
+              دور ${toFa(state.currentRound)} • ${escapeHtml(state.selectedCategory)}
+            </div>
+            <div style="font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(currentTeam.name)}
+            </div>
+          </div>
+          <span class="pill ${diff.key} tabular">${diff.label} (${toFa(diff.baseScore)}+)</span>
+        </div>
+
+        <div id="playingWordBar" class="word-peek-bar"></div>
+
+        <div class="timer-stage">
+          <div id="timerRingWrap" class="timer-ring-wrap">
+            <svg class="timer-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="timer-track" cx="110" cy="110" r="${radius}"></circle>
+              <circle
+                id="timerProgressCircle"
+                class="timer-progress"
+                cx="110"
+                cy="110"
+                r="${radius}"
+                stroke-dasharray="${circumference}"
+                stroke-dashoffset="0"
+              ></circle>
+            </svg>
+            <div class="timer-center">
+              <span id="timerDigits" class="timer-digits tabular">${formatClock(getDisplayedSeconds())}</span>
+              <span id="timerStatusTag" class="timer-status-tag">در حال اجرا</span>
+            </div>
+          </div>
+
+          <div id="playingModifiers" class="modifiers-strip"></div>
+        </div>
+
+        <div id="playingControls" class="controls-stack"></div>
+      `;
+
+      renderPlayingWordBar();
+      renderPlayingModifiers();
+      renderPlayingControls();
+      updateTimerDom();
+    }
+
+    function renderPlayingWordBar() {
+      const bar = document.getElementById('playingWordBar');
+      if (!bar) return;
+      const visible = state.turn.wordVisible;
+      bar.innerHTML = `
+        <div class="word-peek-text ${visible ? '' : 'masked'}">
+          ${visible ? escapeHtml(state.turn.word.text) : 'کلمه مخفی است (برای یادآوری بزنید)'}
+        </div>
+        <button type="button" id="btnTogglePeekWord" class="peek-toggle-btn">
+          ${visible ? 'مخفی' : 'مشاهده کلمه'}
+        </button>
+      `;
+      document.getElementById('btnTogglePeekWord').addEventListener('click', () => {
+        state.turn.wordVisible = !state.turn.wordVisible;
+        renderPlayingWordBar();
+      });
+    }
+
+    function renderPlayingModifiers() {
+      const modEl = document.getElementById('playingModifiers');
+      if (!modEl) return;
+      modEl.innerHTML = `
+        <div class="mod-chip ${state.turn.fouls > 0 ? 'active-neg' : ''}">
+          <span class="lbl">خطاها</span>
+          <span class="val tabular">${state.turn.fouls > 0 ? `${toFa(state.turn.fouls)}−` : '۰'}</span>
+        </div>
+        <div class="mod-chip ${state.turn.swapped ? 'active-neg' : ''}">
+          <span class="lbl">تعویض کلمه</span>
+          <span class="val tabular">${state.turn.swapped ? 'انجام شد (۱−)' : 'مجاز (۱ بار)'}</span>
+        </div>
+      `;
+    }
+
+    function renderPlayingControls() {
+      const ctrlEl = document.getElementById('playingControls');
+      if (!ctrlEl) return;
+
+      const availableOrRecyclable =
+        getAvailableWords(state.selectedCategory, state.selectedDifficulty).length +
+        getRecyclableWords(state.selectedCategory, state.selectedDifficulty).length;
+      const canSwap = !state.turn.swapped && availableOrRecyclable > 0;
+
+      ctrlEl.innerHTML = `
+        <button type="button" id="btnGuessed" class="btn btn-success" style="min-height: 60px; font-size: 18px;">
+          حدس زدند! ✓
+        </button>
+
+        <div class="controls-row-2">
+          <button type="button" id="btnPauseResume" class="btn btn-secondary">
+            ${state.turn.isRunning ? 'توقف ⏸' : 'ادامه ▶'}
+          </button>
+
+          <div class="foul-group">
+            <button type="button" id="btnFoul" class="btn btn-danger">
+              خطا (۱−)
+            </button>
+            ${state.turn.fouls > 0 ? `
+              <button type="button" id="btnUndoFoul" class="foul-undo-btn" title="کم کردن یک خطا" aria-label="لغو آخرین خطا">↺</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="controls-row-2">
+          <button type="button" id="btnSwapWord" class="btn btn-warning btn-sm" ${state.turn.swapped ? 'disabled' : ''}>
+            ${state.turn.swapped ? 'تعویض انجام شد' : `تعویض کلمه (۱−)${!canSwap ? ' • ناموجود' : ''}`}
+          </button>
+
+          <button type="button" id="btnGiveUp" class="btn btn-ghost btn-sm" style="color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35);">
+            وقت تمام / انصراف (۰)
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btnGuessed').addEventListener('click', () => finishTurn(true));
+      document.getElementById('btnPauseResume').addEventListener('click', togglePauseTimer);
+      document.getElementById('btnFoul').addEventListener('click', addFoul);
+
+      const undoFoulBtn = document.getElementById('btnUndoFoul');
+      if (undoFoulBtn) undoFoulBtn.addEventListener('click', undoFoul);
+
+      document.getElementById('btnSwapWord').addEventListener('click', () => {
+        if (state.turn.swapped) return;
+        const hasReplacement =
+          getAvailableWords(state.selectedCategory, state.selectedDifficulty).length +
+          getRecyclableWords(state.selectedCategory, state.selectedDifficulty).length > 0;
+        if (!hasReplacement) {
+          showToast('کلمه آزاد دیگری در این دسته و سطح برای تعویض وجود ندارد', 'error');
+          return;
+        }
+        openConfirm({
+          title: 'تعویض کلمه',
+          message: 'یک کلمه جدید جایگزین می‌شود و ۱ امتیاز از امتیاز این نوبت کسر خواهد شد. ادامه می‌دهید؟',
+          okText: 'تعویض کن (۱−)',
+          danger: false,
+          onConfirm: swapCurrentWord
+        });
+      });
+
+      document.getElementById('btnGiveUp').addEventListener('click', () => {
+        // در حین تاییدیه، تایمر را موقت نگه می‌داریم تا بازیکن متضرر نشود
+        const wasRunning = state.turn.isRunning;
+        if (wasRunning) togglePauseTimer();
+
+        openConfirm({
+          title: 'پایان نوبت با ۰ امتیاز',
+          message: 'آیا مطمئن هستید که می‌خواهید این نوبت را بدون امتیاز (انصراف / پایان وقت) ثبت کنید؟',
+          okText: 'بله، ثبت ۰ امتیاز',
+          danger: true,
+          onConfirm: () => finishTurn(false, 'انصراف / پایان وقت')
+        });
+      });
+    }
+
+    /* --- صفحه ۵: خلاصه امتیاز نوبت (Summary) --- */
+    function renderSummary(root) {
+      const currentTeam = state.teams[state.currentTeamIndex];
+      const r = state.turn.result;
+      const diff = DIFFICULTIES[r.difficulty];
+      const isLastTurnOfGame =
+        state.currentRound >= state.totalRounds &&
+        state.currentTeamIndex >= state.teams.length - 1;
+
+      root.innerHTML = `
+        <section class="card result-hero">
+          <div class="result-icon ${r.guessed ? 'win' : 'fail'}">
+            ${r.guessed ? '✓' : '✕'}
+          </div>
+          <h2 class="result-title">${escapeHtml(r.reason)}</h2>
+          <div style="font-size: 14px; color: var(--text-muted);">
+            تیم «${escapeHtml(currentTeam.name)}» • ${escapeHtml(r.category)} (${diff.label})
+          </div>
+          <div class="result-word-pill">${escapeHtml(r.wordText)}</div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h3 class="section-title">ریز محاسبه امتیاز نوبت</h3>
+            <span class="section-meta tabular">مجموع تیم: ${toFa(currentTeam.score)}</span>
+          </div>
+
+          <div class="breakdown-list">
+            ${r.guessed ? `
+              <div class="breakdown-row">
+                <span>امتیاز پایه (${diff.label})</span>
+                <span class="pts-pos tabular">${toFa(r.baseScore)}+</span>
+              </div>
+              <div class="breakdown-row">
+                <span>جایزه سرعت (${toFa(r.remainingSeconds)} ثانیه باقی‌مانده ÷ ۳۰)</span>
+                <span class="${r.speedBonus > 0 ? 'pts-pos' : 'pts-zero'} tabular">
+                  ${r.speedBonus > 0 ? `${toFa(r.speedBonus)}+` : '۰'}
+                </span>
+              </div>
+              <div class="breakdown-row">
+                <span>خطاهای ثبت‌شده (${toFa(r.fouls)} مورد)</span>
+                <span class="${r.fouls > 0 ? 'pts-neg' : 'pts-zero'} tabular">
+                  ${r.fouls > 0 ? `${toFa(r.fouls)}−` : '۰'}
+                </span>
+              </div>
+              ${r.swapPenalty > 0 ? `
+                <div class="breakdown-row">
+                  <span>تعویض کلمه</span>
+                  <span class="pts-neg tabular">۱−</span>
+                </div>
+              ` : ''}
+              ${r.floorApplied ? `
+                <div class="breakdown-row" style="font-size: 12px; color: var(--warning);">
+                  <span>حداقل امتیاز نوبت موفق لحاظ شد</span>
+                  <span class="tabular">حداقل ۱+</span>
+                </div>
+              ` : ''}
+            ` : `
+              <div class="breakdown-row">
+                <span>وضعیت نوبت</span>
+                <span class="pts-zero">${escapeHtml(r.reason)}</span>
+              </div>
+            `}
+
+            <div class="breakdown-row total">
+              <span>امتیاز نهایی این نوبت</span>
+              <span class="${r.finalScore > 0 ? 'pts-pos' : 'pts-zero'} tabular" style="font-size: 22px;">
+                ${r.finalScore > 0 ? `${toFa(r.finalScore)}+` : '۰'}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <div style="margin-top: auto; padding-top: 6px;">
+          <button type="button" id="btnNextTurn" class="btn btn-primary">
+            ${isLastTurnOfGame ? 'مشاهده نتایج نهایی' : 'نوبت تیم بعدی ←'}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btnNextTurn').addEventListener('click', proceedToNextTurn);
+    }
+
+    /* --- صفحه ۶: پایان بازی و جدول نهایی (Game Over) --- */
+    function renderGameOver(root) {
+      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+      const topScore = sorted[0]?.score ?? 0;
+      const winners = sorted.filter((t) => t.score === topScore);
+      const isTie = winners.length > 1;
+
+      root.innerHTML = `
+        <section class="card result-hero">
+          <div class="result-icon win" style="background: var(--warning-soft); color: #FBBF24; font-size: 32px;">
+            🏆
+          </div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;" class="tabular">
+            پایان ${toFa(state.totalRounds)} دور بازی
+          </div>
+          <h2 class="result-title">
+            ${isTie
+              ? `تساوی در صدر جدول!`
+              : `قهرمان: ${escapeHtml(winners[0].name)}`
+            }
+          </h2>
+          ${isTie ? `
+            <div style="font-size: 14px; color: var(--warning); font-weight: 700;">
+              ${winners.map(w => escapeHtml(w.name)).join(' و ')} (${toFa(topScore)} امتیاز)
+            </div>
+          ` : `
+            <div style="font-size: 15px; color: #34D399; font-weight: 800;" class="tabular">
+              با ${toFa(topScore)} امتیاز
+            </div>
+          `}
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h3 class="section-title">رده‌بندی تیم‌ها</h3>
+            <span class="section-meta">بر اساس مجموع امتیاز</span>
+          </div>
+          <div class="leaderboard-list">
+            ${sorted.map((team, idx) => {
+              const isFirst = team.score === topScore;
+              return `
+                <div class="lb-row ${isFirst ? 'rank-1' : ''}">
+                  <div class="lb-left">
+                    <div class="lb-rank tabular">${toFa(idx + 1)}</div>
+                    <div class="lb-name">${escapeHtml(team.name)}</div>
+                  </div>
+                  <div class="lb-score tabular">${toFa(team.score)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <div class="controls-stack" style="margin-top: auto; padding-top: 6px;">
+          <button type="button" id="btnContinueRound" class="btn btn-primary">
+            ادامه دور جدید (دور ${toFa(state.totalRounds + 1)} با حفظ امتیازها)
+          </button>
+          <button type="button" id="btnNewGame" class="btn btn-secondary btn-sm">
+            شروع بازی جدید از ابتدا
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btnContinueRound').addEventListener('click', continueNewRound);
+      document.getElementById('btnNewGame').addEventListener('click', () => {
+        openConfirm({
+          title: 'شروع بازی جدید',
+          message: 'امتیازهای بازی فعلی پاک شده و به صفحه تنظیم تیم‌ها برمی‌گردید. مطمئن هستید؟',
+          okText: 'شروع بازی جدید',
+          danger: false,
+          onConfirm: abortGameToSetup
+        });
+      });
+    }
+
+    /* ==========================================================================
+       ۱۰. مودال جدول امتیازات حین بازی
+       ========================================================================== */
+    function openScoreboardModal() {
+      // اگر حین تایمر جدول باز شد، تایمر را متوقف می‌کنیم تا وقت تیم هدر نرود
+      if (state.screen === 'playing' && state.turn.isRunning) {
+        togglePauseTimer();
+      }
+
+      const body = document.getElementById('scoreboardModalBody');
+      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+      const activeTeamId = state.teams[state.currentTeamIndex]?.id;
+
+      body.innerHTML = `
+        <div style="font-size: 13px; color: var(--text-muted); text-align: center;" class="tabular">
+          دور ${toFa(state.currentRound)} از ${toFa(state.totalRounds)}
+        </div>
+
+        <div class="leaderboard-list">
+          ${sorted.map((team, idx) => `
+            <div class="lb-row ${team.id === activeTeamId ? 'active-team' : ''}">
+              <div class="lb-left">
+                <div class="lb-rank tabular">${toFa(idx + 1)}</div>
+                <div class="lb-name">
+                  ${escapeHtml(team.name)}
+                  ${team.id === activeTeamId ? '<span style="font-size:11px; color:var(--primary-light); margin-right:6px;">(نوبت فعلی)</span>' : ''}
+                </div>
+              </div>
+              <div class="lb-score tabular">${toFa(team.score)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="divider"></div>
+
+        <button type="button" id="btnAbortToSetup" class="btn btn-danger btn-sm">
+          پایان بازی و بازگشت به تنظیمات
+        </button>
+      `;
+
+      document.getElementById('btnAbortToSetup').addEventListener('click', () => {
+        openConfirm({
+          title: 'بازگشت به تنظیمات',
+          message: 'بازی فعلی متوقف و امتیازهای این دست پاک می‌شود. آیا مطمئن هستید؟',
+          okText: 'بله، بازگشت',
+          danger: true,
+          onConfirm: abortGameToSetup
+        });
+      });
+
+      document.getElementById('scoreboardModal').classList.remove('hidden');
+    }
+
+    function closeScoreboardModal() {
+      document.getElementById('scoreboardModal').classList.add('hidden');
+    }
+
+    /* ==========================================================================
+       ۱۱. مودال مدیریت بانک کلمات (آمار، ایمپورت JSON، اکسپورت JSON، ریست)
+       ========================================================================== */
+    function openWordBankModal() {
+      if (state.screen === 'playing' && state.turn.isRunning) {
+        togglePauseTimer();
+      }
+      renderWordBankModalBody();
+      document.getElementById('wordBankModal').classList.remove('hidden');
+    }
+
+    function closeWordBankModal() {
+      document.getElementById('wordBankModal').classList.add('hidden');
+    }
+
+    function renderWordBankModalBody() {
+      const body = document.getElementById('wordBankModalBody');
+      const totalAll = state.words.length;
+      const remAll = getAvailableWords().length;
+      const playedAll = totalAll - remAll;
+      const lockedLastGameCount = getLockedLastGameCount();
+
+      body.innerHTML = `
+        <!-- آمار کلی -->
+        <div class="stats-grid-3">
+          <div class="stat-card">
+            <span class="stat-num tabular">${toFa(totalAll)}</span>
+            <span class="stat-lbl">کل کلمات</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num tabular" style="color: var(--success);">${toFa(remAll)}</span>
+            <span class="stat-lbl">باقی‌مانده</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num tabular" style="color: var(--text-muted);">${toFa(playedAll)}</span>
+            <span class="stat-lbl">اجرا شده</span>
+          </div>
+        </div>
+
+        <!-- خط شفافیت قفل دولایه بازی قبل -->
+        <div class="lock-info-line">
+          <span>🔒 قفل‌شده از بازی قبل (ضدتکرار)</span>
+          <strong class="tabular">${toFa(lockedLastGameCount)} کلمه</strong>
+        </div>
+
+        <!-- آمار به تفکیک سطح سختی -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="section-title" style="font-size:14px;">آمار به تفکیک سطح سختی</div>
+          ${Object.values(DIFFICULTIES).map((d) => {
+            const tot = getTotalWords(null, d.key).length;
+            const rem = getAvailableWords(null, d.key).length;
+            const pct = tot > 0 ? Math.round((rem / tot) * 100) : 0;
+            return `
+              <div class="diff-stat-row">
+                <div class="diff-stat-top">
+                  <span style="display:inline-flex; align-items:center; gap:6px;">
+                    <span style="width:9px; height:9px; border-radius:50%; background:${d.color}; display:inline-block;"></span>
+                    ${d.label}
+                  </span>
+                  <span class="tabular" style="color:var(--text-secondary);">
+                    ${toFa(rem)} باقی‌مانده از ${toFa(tot)}
+                  </span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${pct}%; background: ${d.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- آمار فشرده به تفکیک ۱۲ دسته -->
+        <div>
+          <div class="section-title" style="font-size:14px; margin-bottom:8px;">باقی‌مانده به تفکیک ۱۲ دسته</div>
+          <div class="cat-stats-grid">
+            ${CATEGORIES.map((cat) => {
+              const tot = getTotalWords(cat).length;
+              const rem = getAvailableWords(cat).length;
+              return `
+                <div class="cat-stat-mini">
+                  <span>${escapeHtml(cat)}</span>
+                  <span class="tabular" style="font-weight:800; color:${rem === 0 ? '#FCA5A5' : 'var(--text-secondary)'};">
+                    ${toFa(rem)}/${toFa(tot)}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- همگام‌سازی مجدد با فایل خارجی words.json -->
+        <button type="button" id="btnSyncExternalWords" class="btn btn-secondary btn-sm">
+          همگام‌سازی مجدد با words.json
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- بخش ایمپورت JSON -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="section-title" style="font-size:14px;">ایمپورت JSON کلمات</div>
+
+          <div class="segment-control">
+            <button type="button" id="segAppend" class="segment-btn ${state.importMode === 'append' ? 'active' : ''}">
+              افزودن به قبلی‌ها
+            </button>
+            <button type="button" id="segReplace" class="segment-btn ${state.importMode === 'replace' ? 'active' : ''}">
+              جایگزینی کامل
+            </button>
+          </div>
+
+          <button type="button" id="btnPickJsonFile" class="btn btn-primary btn-sm">
+            انتخاب فایل JSON از گوشی
+          </button>
+
+          <textarea
+            id="jsonPasteInput"
+            class="code-textarea"
+            placeholder='یا متن JSON را اینجا پیست کنید: [{"id":"w100","text":"...","category":"عمومی","difficulty":"easy"}]'
+          ></textarea>
+
+          <button type="button" id="btnImportPastedJson" class="btn btn-secondary btn-sm">
+            ثبت و ایمپورت متن بالا
+          </button>
+
+          <div id="importFeedback" class="hidden" style="font-size: 13px; padding: 10px 12px; border-radius: 12px; line-height: 1.6;"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- بخش اکسپورت JSON -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="section-title" style="font-size:14px;">اکسپورت JSON بانک فعلی</div>
+          <div class="controls-row-2">
+            <button type="button" id="btnExportDownload" class="btn btn-secondary btn-sm">
+              دانلود فایل JSON
+            </button>
+            <button type="button" id="btnExportCopy" class="btn btn-secondary btn-sm">
+              کپی متن JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- بازنشانی‌ها -->
+        <div class="controls-row-2">
+          <button type="button" id="btnModalResetHistory" class="btn btn-warning btn-sm">
+            ریست دیده‌شده‌ها
+          </button>
+          <button type="button" id="btnModalRestoreDefault" class="btn btn-danger btn-sm">
+            بازگردانی پیش‌فرض
+          </button>
+        </div>
+      `;
+
+      // اتصال رویدادهای مودال بانک کلمات
+      document.getElementById('btnSyncExternalWords').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          await syncExternalWordBank(true);
+        } finally {
+          if (document.body.contains(btn)) {
+            btn.disabled = false;
+          }
+        }
+      });
+
+      document.getElementById('segAppend').addEventListener('click', () => {
+        state.importMode = 'append';
+        renderWordBankModalBody();
+      });
+
+      document.getElementById('segReplace').addEventListener('click', () => {
+        state.importMode = 'replace';
+        renderWordBankModalBody();
+      });
+
+      document.getElementById('btnPickJsonFile').addEventListener('click', () => {
+        const input = document.getElementById('jsonFileInput');
+        input.value = '';
+        input.click();
+      });
+
+      document.getElementById('btnImportPastedJson').addEventListener('click', () => {
+        const txt = document.getElementById('jsonPasteInput').value.trim();
+        if (!txt) {
+          setImportFeedback('ابتدا متن JSON را در کادر بالا وارد کنید.', true);
+          return;
+        }
+        processJsonImport(txt);
+      });
+
+      document.getElementById('btnExportDownload').addEventListener('click', exportWordsAsFile);
+      document.getElementById('btnExportCopy').addEventListener('click', copyWordsAsJson);
+
+      document.getElementById('btnModalResetHistory').addEventListener('click', () => {
+        openConfirm({
+          title: 'ریست کلمات دیده‌شده',
+          message: 'تمام تاریخچه قدیمی پاک می‌شود تا کلمات به چرخه برگردند، اما کلمات بازی قبل برای جلوگیری از تکرار همچنان قفل می‌مانند. ادامه می‌دهید؟',
+          okText: 'بازیافت تاریخچه',
+          danger: false,
+          onConfirm: () => {
+            resetPlayedHistory(null, null, false);
+            renderWordBankModalBody();
+            render();
+            showToast('تاریخچه قدیمی ریست شد (قفل بازی قبل حفظ شد)', 'success');
+          }
+        });
+      });
+
+      document.getElementById('btnModalRestoreDefault').addEventListener('click', () => {
+        openConfirm({
+          title: 'بازگردانی بانک پیش‌فرض',
+          message: 'بانک کلمات به ۷۲ کلمه پیش‌فرض (۱۲ دسته) برگردانده می‌شود و کلمات اضافه‌شده قبلی حذف می‌شوند. ادامه می‌دهید؟',
+          okText: 'بازگردانی',
+          danger: true,
+          onConfirm: () => {
+            state.words = DEFAULT_WORDS.map(w => ({ ...w }));
+            state.playedIds.clear();
+            state.lastGameWordIds.clear();
+            state.currentGameWordIds.clear();
+            saveWordsAndHistory();
+            renderWordBankModalBody();
+            render();
+            showToast('بانک کلمات پیش‌فرض (۷۲ کلمه) بازگردانی شد', 'success');
+          }
+        });
+      });
+    }
+
+    function setImportFeedback(msg, isError = false) {
+      const el = document.getElementById('importFeedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.background = isError ? 'var(--danger-soft)' : 'var(--success-soft)';
+      el.style.color = isError ? '#FCA5A5' : '#6EE7B7';
+      el.style.border = `1px solid ${isError ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.4)'}`;
+    }
+
+    function processJsonImport(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.words) ? parsed.words : null);
+        if (!list) {
+          setImportFeedback('ساختار JSON معتبر نیست. باید یک آرایه از آبجکت‌های کلمه باشد.', true);
+          return;
+        }
+
+        const validItems = [];
+        let invalidCount = 0;
+
+        list.forEach((item, index) => {
+          if (isValidWordObj(item)) {
+            const cleanId = (typeof item.id === 'string' && item.id.trim())
+              ? item.id.trim()
+              : `imp_${Date.now()}_${index}`;
+            validItems.push({
+              id: cleanId,
+              text: item.text.trim(),
+              category: item.category,
+              difficulty: item.difficulty
+            });
+          } else {
+            invalidCount += 1;
+          }
+        });
+
+        if (validItems.length === 0) {
+          setImportFeedback(
+            `هیچ کلمه معتبری یافت نشد (${toFa(invalidCount)} مورد نامعتبر). مطمئن شوید نام دسته‌بندی‌ها دقیقاً مطابق ۱۲ دسته قفل‌شده و سطح سختی easy/medium/hard باشد.`,
+            true
+          );
+          return;
+        }
+
+        if (state.importMode === 'replace') {
+          // حذف موارد تکراری در خود فایل ورودی
+          const seenIds = new Set();
+          const seenKeys = new Set();
+          const uniqueList = [];
+          validItems.forEach((w) => {
+            const textKey = `${w.category}|${w.difficulty}|${w.text}`;
+            if (!seenIds.has(w.id) && !seenKeys.has(textKey)) {
+              seenIds.add(w.id);
+              seenKeys.add(textKey);
+              uniqueList.push(w);
+            }
+          });
+
+          state.words = uniqueList;
+          // حفظ تاریخچه و قفل‌ها فقط برای شناسه‌هایی که هنوز وجود دارند
+          const newIdSet = new Set(uniqueList.map(w => w.id));
+          state.playedIds = new Set(Array.from(state.playedIds).filter(id => newIdSet.has(id)));
+          state.lastGameWordIds = new Set(Array.from(state.lastGameWordIds).filter(id => newIdSet.has(id)));
+          state.currentGameWordIds = new Set(Array.from(state.currentGameWordIds).filter(id => newIdSet.has(id)));
+          saveWordsAndHistory();
+
+          renderWordBankModalBody();
+          render();
+          setImportFeedback(
+            `جایگزینی انجام شد: ${toFa(uniqueList.length)} کلمه ثبت شد${invalidCount > 0 ? ` (${toFa(invalidCount)} مورد نامعتبر نادیده گرفته شد)` : ''}.`,
+            false
+          );
+          showToast(`${toFa(uniqueList.length)} کلمه جایگزین شد`, 'success');
+        } else {
+          // حالت افزودن به قبلی‌ها (با ضدتکرار روی id و متن یکسان)
+          const existingIds = new Set(state.words.map(w => w.id));
+          const existingTextKeys = new Set(state.words.map(w => `${w.category}|${w.difficulty}|${w.text}`));
+          let addedCount = 0;
+          let dupCount = 0;
+
+          validItems.forEach((w) => {
+            const textKey = `${w.category}|${w.difficulty}|${w.text}`;
+            if (existingIds.has(w.id) || existingTextKeys.has(textKey)) {
+              dupCount += 1;
+            } else {
+              existingIds.add(w.id);
+              existingTextKeys.add(textKey);
+              state.words.push(w);
+              addedCount += 1;
+            }
+          });
+
+          saveWordsAndHistory();
+          renderWordBankModalBody();
+          render();
+          setImportFeedback(
+            `افزودن انجام شد: ${toFa(addedCount)} کلمه جدید اضافه شد${dupCount > 0 ? `، ${toFa(dupCount)} مورد تکراری رد شد` : ''}${invalidCount > 0 ? `، ${toFa(invalidCount)} مورد نامعتبر بود` : ''}.`,
+            false
+          );
+          showToast(`${toFa(addedCount)} کلمه جدید اضافه شد`, 'success');
+        }
+      } catch (_) {
+        setImportFeedback('خطا در خواندن JSON! لطفاً صحت سینتکس فایل یا متن را بررسی کنید.', true);
+      }
+    }
+
+    function exportWordsAsFile() {
+      try {
+        const jsonStr = JSON.stringify(state.words, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `adabazi-words-${state.words.length}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('فایل JSON آماده دانلود شد', 'success');
+      } catch (_) {
+        showToast('خطا در ساخت فایل خروجی', 'error');
+      }
+    }
+
+    function copyWordsAsJson() {
+      const jsonStr = JSON.stringify(state.words, null, 2);
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = jsonStr;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        tempArea.setSelectionRange(0, jsonStr.length);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        if (copied) {
+          showToast(`متن JSON (${toFa(state.words.length)} کلمه) کپی شد`, 'success');
+        } else {
+          showToast('کپی انجام نشد؛ از دکمه دانلود استفاده کنید', 'warning');
+        }
+      } catch (_) {
+        showToast('کپی انجام نشد؛ از دکمه دانلود استفاده کنید', 'warning');
+      }
+    }
+
+    /* ==========================================================================
+       ۱۲. اتصال رویدادهای سراسری و راه‌اندازی برنامه
+       ========================================================================== */
+    function bindGlobalEvents() {
+      document.getElementById('btnOpenWordBank').addEventListener('click', openWordBankModal);
+      document.getElementById('btnCloseWordBank').addEventListener('click', closeWordBankModal);
+
+      document.getElementById('btnOpenScoreboard').addEventListener('click', openScoreboardModal);
+      document.getElementById('btnCloseScoreboard').addEventListener('click', closeScoreboardModal);
+
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SOUND_ENABLED, String(state.soundEnabled));
+        } catch (_) {}
+        if (state.soundEnabled) {
+          unlockAudio();
+          playTone(620, 0.08, 'sine', 0.12);
+        }
+        render();
+        showToast(state.soundEnabled ? 'صدای تایمر روشن شد' : 'صدای تایمر خاموش شد');
+      });
+
+      // بستن مودال‌ها با کلیک روی پس‌زمینه تیره
+      document.getElementById('wordBankModal').addEventListener('click', (e) => {
+        if (e.target.id === 'wordBankModal') closeWordBankModal();
+      });
+      document.getElementById('scoreboardModal').addEventListener('click', (e) => {
+        if (e.target.id === 'scoreboardModal') closeScoreboardModal();
+      });
+      document.getElementById('confirmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirmModal') closeConfirm();
+      });
+
+      // رویدادهای مودال تاییدیه
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmCancelX').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (typeof cb === 'function') cb();
+      });
+
+      // خواندن فایل JSON انتخاب‌شده
+      document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          processJsonImport(String(ev.target.result || ''));
+        };
+        reader.onerror = () => {
+          setImportFeedback('خطا در خواندن فایل انتخاب‌شده.', true);
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // همگام‌سازی فوری تایمر هنگام برگشت به تب سافاری آیفون
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.screen === 'playing' && state.turn.isRunning) {
+          const remMs = getCurrentRemainingMs();
+          if (remMs <= 0) {
+            finishTurn(false, 'وقت تمام شد');
+          } else {
+            updateTimerDom();
+          }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedData();
+      bindGlobalEvents();
+      render();
+      syncExternalWordBank(false);
+    });
+
+    // ثبت Service Worker فقط روی پروتکل http/https برای جلوگیری از خطا در حالت file://
+    if (
+      'serviceWorker' in navigator &&
+      (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+    ) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
